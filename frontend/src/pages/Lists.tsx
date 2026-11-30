@@ -1,50 +1,28 @@
 import { useState, useEffect } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, Check } from 'lucide-react'
-import toast from 'react-hot-toast'
 import { gsap } from '../lib/gsap'
-import api from '../lib/api'
+import { useTabela } from '../lib/supabase'
 import PageHeader from '../components/PageHeader'
 import '../components/PageHeader.css'
 import '../pages/features.css'
 
-interface Desejo { id: string; text: string; completed: boolean; category: string; added_by: string }
-interface Meta { id: string; title: string; description: string; progress: number; completed: boolean; deadline: string; emoji: string }
+interface Desejo { id: string; texto: string; feito: boolean; categoria: string }
+interface Meta { id: string; titulo: string; descricao: string | null; progresso: number; feita: boolean; prazo: string | null; emoji: string }
 
 const categories = ['viagem', 'presente', 'experiência', 'outro']
 
 // ── Desejos ───────────────────────────────────────────────────────────────────
 
 export function Desejos() {
-  const qc = useQueryClient()
   const [text, setText] = useState('')
   const [category, setCategory] = useState('outro')
-  const [addedBy, setAddedBy] = useState('eu')
+  const { itens: desejos, add: insert, upd, del } = useTabela<Desejo>('desejos')
+  const add = { mutate: () => insert.mutate({ texto: text, categoria: category }, { onSuccess: () => setText('') }) }
+  const toggle = { mutate: (d: Desejo) => upd.mutate({ id: d.id, feito: !d.feito }) }
 
-  const { data: desejos = [] } = useQuery<Desejo[]>({
-    queryKey: ['desejos'],
-    queryFn: () => api.get('/desejos').then((r) => r.data),
-  })
-
-  const add = useMutation({
-    mutationFn: () => api.post('/desejos', { text, category, added_by: addedBy }),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['desejos'] }); setText('') },
-    onError: () => toast.error('Erro ao adicionar'),
-  })
-
-  const toggle = useMutation({
-    mutationFn: (d: Desejo) => api.put(`/desejos/${d.id}`, { ...d, completed: !d.completed }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['desejos'] }),
-  })
-
-  const del = useMutation({
-    mutationFn: (id: string) => api.delete(`/desejos/${id}`),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['desejos'] }),
-  })
-
-  const done = desejos.filter((d) => d.completed)
-  const todo = desejos.filter((d) => !d.completed)
+  const done = desejos.filter((d) => d.feito)
+  const todo = desejos.filter((d) => !d.feito)
 
   return (
     <div className="page-wrapper">
@@ -57,10 +35,6 @@ export function Desejos() {
           <select className="form-input" style={{ width: 'auto' }} value={category} onChange={(e) => setCategory(e.target.value)}>
             {categories.map((c) => <option key={c}>{c}</option>)}
           </select>
-          <select className="form-input" style={{ width: 'auto' }} value={addedBy} onChange={(e) => setAddedBy(e.target.value)}>
-            <option value="eu">Eu</option>
-            <option value="yasmin">Yasmin</option>
-          </select>
           <button className="btn-primary" onClick={() => text && add.mutate()}>+</button>
         </div>
 
@@ -69,8 +43,8 @@ export function Desejos() {
           {todo.map((d, i) => (
             <motion.div key={d.id} className="list-item" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.04 }} layout>
               <button className="list-check" onClick={() => toggle.mutate(d)} aria-label="Marcar" />
-              <span className="list-text">{d.text}</span>
-              <span className="list-tag">{d.category}</span>
+              <span className="list-text">{d.texto}</span>
+              <span className="list-tag">{d.categoria}</span>
               <button className="list-del" onClick={() => del.mutate(d.id)}><X size={12} /></button>
             </motion.div>
           ))}
@@ -86,7 +60,7 @@ export function Desejos() {
                   <button className="list-check list-check--done" onClick={() => toggle.mutate(d)} aria-label="Desmarcar">
                     <Check size={10} />
                   </button>
-                  <span className="list-text">{d.text}</span>
+                  <span className="list-text">{d.texto}</span>
                   <button className="list-del" onClick={() => del.mutate(d.id)}><X size={12} /></button>
                 </motion.div>
               ))}
@@ -94,7 +68,7 @@ export function Desejos() {
           </>
         )}
 
-        {desejos.length === 0 && <div className="empty-state"><span>⭐</span><p>Lista vazia.<br />O que vocês querem?</p></div>}
+        {desejos.length === 0 && <div className="empty-state"><span>⭐</span><p>Lista vazia.<br />O que a Mariduana quer?</p></div>}
       </div>
     </div>
   )
@@ -103,30 +77,14 @@ export function Desejos() {
 // ── Metas ─────────────────────────────────────────────────────────────────────
 
 export function Metas() {
-  const qc = useQueryClient()
   const [showForm, setShowForm] = useState(false)
-  const [form, setForm] = useState({ title: '', description: '', deadline: '', emoji: '🎯' })
-
-  const { data: metas = [] } = useQuery<Meta[]>({
-    queryKey: ['metas'],
-    queryFn: () => api.get('/metas').then((r) => r.data),
-  })
-
-  const add = useMutation({
-    mutationFn: () => api.post('/metas', form),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['metas'] }); setShowForm(false); setForm({ title: '', description: '', deadline: '', emoji: '🎯' }) },
-  })
-
-  const updateProgress = useMutation({
-    mutationFn: ({ id, progress, completed }: { id: string; progress: number; completed: boolean }) =>
-      api.put(`/metas/${id}`, { progress, completed }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['metas'] }),
-  })
-
-  const del = useMutation({
-    mutationFn: (id: string) => api.delete(`/metas/${id}`),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['metas'] }),
-  })
+  const [form, setForm] = useState({ titulo: '', descricao: '', prazo: '', emoji: '🎯' })
+  const { itens: metas, add: insert, upd, del } = useTabela<Meta>('metas')
+  const add = {
+    mutate: () => insert.mutate({ ...form, prazo: form.prazo || null }, {
+      onSuccess: () => { setShowForm(false); setForm({ titulo: '', descricao: '', prazo: '', emoji: '🎯' }) },
+    }),
+  }
 
   // Progress bars animam de 0% ao valor real quando o card entra na viewport
   useEffect(() => {
@@ -157,7 +115,7 @@ export function Metas() {
 
   return (
     <div className="page-wrapper">
-      <PageHeader emoji="🎯" title="Metas" subtitle="Onde queremos chegar juntas" action={{ label: '+ Meta', onClick: () => setShowForm(true) }} />
+      <PageHeader emoji="🎯" title="Metas" subtitle="Onde a Mariduana quer chegar" action={{ label: '+ Meta', onClick: () => setShowForm(true) }} />
 
       <div className="list-container">
         {metas.map((m, i) => (
@@ -165,22 +123,22 @@ export function Metas() {
             <div className="meta-header">
               <span className="meta-emoji">{m.emoji}</span>
               <div className="meta-info">
-                <p className="meta-title">{m.title}</p>
-                {m.description && <p className="meta-desc">{m.description}</p>}
-                {m.deadline && <p className="meta-deadline">até {m.deadline}</p>}
+                <p className="meta-title">{m.titulo}</p>
+                {m.descricao && <p className="meta-desc">{m.descricao}</p>}
+                {m.prazo && <p className="meta-deadline">até {m.prazo}</p>}
               </div>
               <button className="list-del" onClick={() => del.mutate(m.id)}><X size={14} /></button>
             </div>
             <div className="meta-progress-row">
               <div className="meta-bar">
-                <div className="meta-bar-fill" data-progress={m.progress} />
+                <div className="meta-bar-fill" data-progress={m.progresso} />
               </div>
-              <span className="meta-pct">{m.progress}%</span>
+              <span className="meta-pct">{m.progresso}%</span>
             </div>
             <div className="meta-actions">
               {[0, 25, 50, 75, 100].map((p) => (
-                <button key={p} className={`meta-pct-btn ${m.progress === p ? 'meta-pct-btn--active' : ''}`}
-                  onClick={() => updateProgress.mutate({ id: m.id, progress: p, completed: p === 100 })}>
+                <button key={p} className={`meta-pct-btn ${m.progresso === p ? 'meta-pct-btn--active' : ''}`}
+                  onClick={() => upd.mutate({ id: m.id, progresso: p, feita: p === 100 })}>
                   {p === 100 ? '✓' : `${p}%`}
                 </button>
               ))}
@@ -199,10 +157,10 @@ export function Metas() {
               <h3 className="modal-title">Nova Meta</h3>
               <div className="form-stack">
                 <input className="form-input" placeholder="Emoji (ex: 🏡)" value={form.emoji} onChange={(e) => setForm({ ...form, emoji: e.target.value })} style={{ width: 80 }} />
-                <input className="form-input" placeholder="Título da meta" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
-                <textarea className="form-input form-textarea" placeholder="Descrição" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-                <input className="form-input" type="date" placeholder="Prazo (opcional)" value={form.deadline} onChange={(e) => setForm({ ...form, deadline: e.target.value })} />
-                <button className="btn-primary" onClick={() => form.title && add.mutate()}>Criar meta</button>
+                <input className="form-input" placeholder="Título da meta" value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
+                <textarea className="form-input form-textarea" placeholder="Descrição" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
+                <input className="form-input" type="date" placeholder="Prazo (opcional)" value={form.prazo} onChange={(e) => setForm({ ...form, prazo: e.target.value })} />
+                <button className="btn-primary" onClick={() => form.titulo && add.mutate()}>Criar meta</button>
               </div>
             </motion.div>
           </div>

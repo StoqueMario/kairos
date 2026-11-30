@@ -33,11 +33,8 @@ export const galleryScattered: PhotoPlaceholder[] = [
 export const featurePreviewPhotos: Record<string, string> = {
   cartas:       '/img1.jpg',
   album:        '/img2.jpg',
-  timeline:     '/img3.jpg',
-  lugares:      '/img4.jpg',
-  restaurantes: '/img5.jpg',
+  roles:        '/img4.jpg',
   filmes:       '/img6.jpg',
-  playlist:     '/img7.jpg',
   desejos:      '/img8.jpg',
   metas:        '/img9.jpg',
 }

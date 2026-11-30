@@ -409,3 +409,38 @@
   .album-section-title { padding: 0 20px; }
   .timeline-line { left: 50px; }
 }
+
+/* ── Rolês / Filmes ──────────────────────────────────────────────────────── */
+.list-container .filter-tabs { padding: 0 0 4px; margin: 0; }
+.filter-tabs + .filter-tabs .filter-tab--active {
+  background: var(--accent-wine);
+  border-color: var(--accent-wine);
+  box-shadow: 0 0 0 4px var(--wine-soft);
+  color: var(--bone);
+}
+.btn-sm { padding: 8px 18px; font-size: 0.85rem; }
+.form-input--sm { width: auto; padding: 6px 10px; font-size: 0.8rem; }
+.role-maps { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: var(--accent-wine); font-weight: 600; }
+
+.nota-dupla {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-medium);
+}
+.nota-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: var(--radius-pill);
+  font-size: 0.85rem; font-weight: 500;
+}
+.nota-chip--yasmin { background: var(--wine-soft); color: var(--accent-wine); border: 1px solid var(--accent-wine); }
+.nota-chip--mario  { background: var(--accent-aura); color: var(--accent-primary); border: 1px solid var(--accent-primary); }
+.nota-chip strong { font-size: 1rem; }
+.nota-chip input {
+  width: 3.6em; background: transparent; border: none; border-bottom: 1.5px solid currentColor;
+  color: inherit; font: inherit; font-weight: 700; font-size: 1rem; text-align: center;
+}
+.nota-chip input:focus { outline: none; border-bottom-width: 2.5px; }
+.nota-media {
+  margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
+  background: linear-gradient(90deg, var(--accent-wine), var(--accent-primary));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}

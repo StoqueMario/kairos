@@ -6,15 +6,12 @@ import { featurePreviewPhotos } from '../../data/placeholderPhotos'
 interface F { to: string; title: string; sub: string; emoji: string; key: keyof typeof featurePreviewPhotos }
 
 const FEATURES: F[] = [
-  { to: '/cartas',       title: 'Cartas',       sub: 'palavras pra você ler quando precisar', emoji: '💌', key: 'cartas' },
-  { to: '/album',        title: 'Álbum',        sub: 'cada momento congelado em luz',          emoji: '📸', key: 'album' },
-  { to: '/timeline',     title: 'Linha do tempo', sub: 'a história que estamos escrevendo',    emoji: '🕰️', key: 'timeline' },
-  { to: '/lugares',      title: 'Lugares',      sub: 'mapas que viramos casa',                 emoji: '🗺️', key: 'lugares' },
-  { to: '/restaurantes', title: 'Restaurantes', sub: 'sabores que dividimos',                  emoji: '🍽️', key: 'restaurantes' },
-  { to: '/filmes',       title: 'Filmes',       sub: 'sessões só nossas',                      emoji: '🎬', key: 'filmes' },
-  { to: '/playlist',     title: 'Playlist',     sub: 'a trilha sonora do que somos',           emoji: '🎵', key: 'playlist' },
-  { to: '/desejos',      title: 'Desejos',      sub: 'o que ainda quero com você',             emoji: '⭐', key: 'desejos' },
-  { to: '/metas',        title: 'Metas',        sub: 'os planos que fazemos a dois',           emoji: '🎯', key: 'metas' },
+  { to: '/roles',   title: 'Rolês',           sub: 'restaurantes e passeios da Mariduana', emoji: '🗺️', key: 'roles' },
+  { to: '/filmes',  title: 'Filmes & Séries', sub: 'sessões só nossas, com nota',          emoji: '🎬', key: 'filmes' },
+  { to: '/cartas',  title: 'Cartas',          sub: 'palavras pra ler quando precisar',     emoji: '💌', key: 'cartas' },
+  { to: '/album',   title: 'Álbum',           sub: 'cada momento congelado em luz',        emoji: '📸', key: 'album' },
+  { to: '/desejos', title: 'Desejos',         sub: 'o que ainda quero com você',           emoji: '⭐', key: 'desejos' },
+  { to: '/metas',   title: 'Metas',           sub: 'os planos que fazemos a dois',         emoji: '🎯', key: 'metas' },
 ]
 
 export default function FeaturesHorizontalSection() {
@@ -59,7 +56,7 @@ export default function FeaturesHorizontalSection() {
     <section className="section features-h" ref={wrap}>
       <header className="features-h-head">
         <p className="features-h-eyebrow">o que vive aqui</p>
-        <h2 className="features-h-title">tudo nosso, em um lugar.</h2>
+        <h2 className="features-h-title">tudo da Mariduana, em um lugar.</h2>
       </header>
 
       <div className="features-h-track" ref={track}>

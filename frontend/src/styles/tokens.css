@@ -2,27 +2,36 @@
 
 /* ── Tokens base (paleta) ────────────────────────────────────────────────── */
 :root {
-  /* Verde lésbico + variações */
-  --green-50:  #f0f7ed;
-  --green-100: #d6eace;
-  --green-200: #add897;
-  --green-300: #7fbd65;
-  --green-400: #5fa040;
-  --green-500: #4a8040;   /* primária */
-  --green-600: #3a6632;
-  --green-700: #2d5026;
-  --green-800: #1f3a1b;
-  --green-900: #122310;
+  /* Verde lésbico — Pantone 575 C (#67823A) */
+  --green-50:  #f2f5ea;
+  --green-100: #e0e8cd;
+  --green-200: #c4d4a0;
+  --green-300: #a3bb72;
+  --green-400: #84a052;
+  --green-500: #67823a;   /* primária */
+  --green-600: #526a2d;
+  --green-700: #3f5223;
+  --green-800: #2c3a19;
+  --green-900: #1a230f;
 
-  /* Verde vibrante (destaque, especialmente no dark) */
-  --green-glow:  #6fbf5e;
-  --green-neon:  #8eef72;
-  --green-aura:  rgba(111, 191, 94, 0.45);
+  /* Verde vibrante (destaque no dark) */
+  --green-glow:  #9cbb5f;
+  --green-neon:  #b8d67c;
+  --green-aura:  rgba(103, 130, 58, 0.45);
 
-  /* Âmbar */
-  --amber-300: #f5d07a;
-  --amber-400: #e8a838;
-  --amber-500: #c98a1a;
+  /* Vermelho bissexual — Pantone 7421 C (#651C32) */
+  --wine-50:  #fbeef1;
+  --wine-100: #f4d3dc;
+  --wine-200: #e6a3b5;
+  --wine-300: #d1708b;
+  --wine-400: #b04466;
+  --wine-500: #8a2a47;
+  --wine-600: #651c32;   /* primária */
+  --wine-700: #4f1527;
+  --wine-800: #380e1b;
+  --wine-900: #220810;
+  --wine-glow: #d1587d;   /* legível sobre fundo escuro */
+  --wine-aura: rgba(101, 28, 50, 0.55);
 
   /* Tons claros */
   --cream:     #f7f3ec;
@@ -33,13 +42,13 @@
   --ink-faint: #8a9488;
 
   /* Tons escuros */
-  --abyss:     #0a0f08;       /* mais escuro */
-  --night:     #0f160d;       /* fundo dark */
-  --moss:      #1a2417;       /* superfícies */
-  --moss-soft: #232f1f;       /* hover */
-  --bone:      #f0ede4;       /* texto no dark */
-  --ash:       #b3bcae;       /* texto muted dark */
-  --shade:     #6b7867;
+  --abyss:     #0d0709;       /* mais escuro */
+  --night:     #150b0f;       /* fundo dark (vinho quase preto) */
+  --moss:      #21161a;       /* superfícies */
+  --moss-soft: #2c1f24;       /* hover */
+  --bone:      #f3ece6;       /* texto no dark */
+  --ash:       #c2b5b3;       /* texto muted dark */
+  --shade:     #7f6f72;
 
   /* Tipografia */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -85,12 +94,14 @@
   --accent-primary: var(--green-500);
   --accent-hover:   var(--green-600);
   --accent-glow:    var(--green-400);
-  --accent-aura:    rgba(74, 128, 64, 0.25);
+  --accent-aura:    rgba(103, 130, 58, 0.25);
+  --accent-wine:    var(--wine-600);
+  --wine-soft:      rgba(101, 28, 50, 0.12);
 
   --shadow-sm:  0 1px 3px rgba(26,35,24,.08);
   --shadow-md:  0 4px 16px rgba(26,35,24,.10);
   --shadow-lg:  0 12px 40px rgba(26,35,24,.14);
-  --shadow-glow: 0 0 40px rgba(74, 128, 64, 0.20);
+  --shadow-glow: 0 0 40px rgba(103, 130, 58, 0.20);
 
   --noise-opacity: 0.04;
   --grain-blend:   multiply;
@@ -118,11 +129,13 @@
   --accent-hover:   var(--green-neon);
   --accent-glow:    var(--green-neon);
   --accent-aura:    var(--green-aura);
+  --accent-wine:    var(--wine-glow);
+  --wine-soft:      rgba(209, 88, 125, 0.16);
 
   --shadow-sm:  0 1px 3px rgba(0,0,0,.45);
   --shadow-md:  0 6px 22px rgba(0,0,0,.45);
   --shadow-lg:  0 18px 50px rgba(0,0,0,.55);
-  --shadow-glow: 0 0 60px rgba(111, 191, 94, 0.35);
+  --shadow-glow: 0 0 60px rgba(103, 130, 58, 0.35), 0 0 90px rgba(101, 28, 50, 0.3);
 
   --noise-opacity: 0.07;
   --grain-blend:   screen;
@@ -132,7 +145,7 @@
 :root {
   --color-primary:    var(--accent-primary);
   --color-primary-hv: var(--accent-hover);
-  --color-accent:     var(--amber-400);
+  --color-accent:     var(--accent-wine);
   --color-bg:         var(--bg-primary);
   --color-surface:    var(--bg-surface);
   --color-border:     var(--border-medium);
@@ -185,7 +198,7 @@ button { cursor: pointer; font-family: inherit; background: none; border: none; 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: var(--accent-primary);
+  background: var(--accent-wine);
   border-radius: 4px;
   opacity: 0.4;
 }
@@ -193,8 +206,8 @@ button { cursor: pointer; font-family: inherit; background: none; border: none; 
 
 /* ── Selection ───────────────────────────────────────────────────────────── */
 ::selection {
-  background: var(--accent-primary);
-  color: var(--text-invert);
+  background: var(--wine-600);
+  color: var(--bone);
 }
 
 /* ── Utilitários ─────────────────────────────────────────────────────────── */

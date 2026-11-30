@@ -159,7 +159,7 @@
   line-height: 0.85;
   letter-spacing: -0.05em;
   color: var(--accent-primary);
-  background: linear-gradient(180deg, var(--accent-glow) 0%, var(--accent-primary) 60%, var(--accent-hover) 100%);
+  background: linear-gradient(180deg, var(--wine-glow) 0%, var(--accent-wine) 45%, var(--accent-primary) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -203,9 +203,9 @@
 }
 .quote-line { display: block; margin: 0; }
 .quote-line.accent {
-  color: var(--accent-primary);
+  color: var(--accent-wine);
   font-style: italic;
-  text-shadow: 0 0 40px var(--accent-aura);
+  text-shadow: 0 0 40px var(--wine-aura);
 }
 .quote-mark {
   font-family: var(--font-display);

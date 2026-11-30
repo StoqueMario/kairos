@@ -1,8 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
-import api from '../lib/api'
-import { useAuthStore } from '../store/auth'
 import './QuizGate.css'
 
 interface Question {
@@ -31,7 +29,6 @@ const LOCAL_QUESTIONS: Question[] = [
 
 export default function QuizGate() {
   const navigate = useNavigate()
-  const setToken = useAuthStore((s) => s.setToken)
 
   const [step, setStep] = useState<'intro' | 'quiz' | 'prize'>('intro')
   const [current, setCurrent] = useState(0)
@@ -52,19 +49,8 @@ export default function QuizGate() {
   }
 
   const handleEnter = () => {
-    api
-      .post('/admin/quiz/bypass', {}, {
-        headers: { 'X-Admin-Password': import.meta.env.VITE_ADMIN_PASSWORD },
-      })
-      .then((r) => { 
-        setToken(r.data.token)
-        navigate('/') 
-      })
-      .catch((e) => {
-        console.error(e)
-        // Se falhar o bypass por algum motivo (ex: senha errada no env)
-        alert('Erro ao liberar acesso. Verifique a senha do admin.')
-      })
+    localStorage.setItem('kairos_quiz_visto', '1')
+    navigate('/login')
   }
 
   const q = LOCAL_QUESTIONS[current]

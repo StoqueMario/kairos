@@ -1,21 +1,19 @@
 import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router-dom'
-import { X } from 'lucide-react'
+import { X, LogOut } from 'lucide-react'
+import { supabase } from '../lib/supabase'
 import { gsap } from '../lib/gsap'
 
 interface Item { to: string;  label: string }
 
 const items: Item[] = [
-  { to: '/',             label: 'Início' },
-  { to: '/cartas',       label: 'Cartas' },
-  { to: '/album',        label: 'Álbum' },
-  { to: '/timeline',     label: 'Linha do tempo' },
-  { to: '/lugares',      label: 'Lugares' },
-  { to: '/restaurantes', label: 'Restaurantes' },
-  { to: '/filmes',       label: 'Filmes' },
-  { to: '/playlist',     label: 'Playlist' },
-  { to: '/desejos',      label: 'Desejos' },
-  { to: '/metas',        label: 'Metas' },
+  { to: '/',        label: 'Início' },
+  { to: '/roles',   label: 'Rolês' },
+  { to: '/filmes',  label: 'Filmes & Séries' },
+  { to: '/cartas',  label: 'Cartas' },
+  { to: '/album',   label: 'Álbum' },
+  { to: '/desejos', label: 'Desejos' },
+  { to: '/metas',   label: 'Metas' },
 ]
 
 export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -65,6 +63,10 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
           </NavLink>
         ))}
       </nav>
+
+      <button className="drawer-logout" onClick={() => supabase.auth.signOut().then(() => location.assign('/login'))}>
+        <LogOut size={16} /> sair
+      </button>
 
     </div>
   )

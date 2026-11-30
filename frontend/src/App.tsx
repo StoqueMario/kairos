@@ -1,15 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'react-hot-toast'
-import { useAuthStore } from './store/auth'
+import { useSession } from './lib/supabase'
 
 import ShellLayout from './components/ShellLayout'
 import QuizGate from './pages/QuizGate'
+import Login from './pages/Login'
 import Home from './pages/Home'
 import Cartas from './pages/Cartas'
 import Album from './pages/Album'
 import { Desejos, Metas } from './pages/Lists'
-import { Lugares, Restaurantes, Timeline, Filmes, Playlist } from './pages/Features'
+import Roles from './pages/Roles'
+import Filmes from './pages/Filmes'
 
 import './styles/tokens.css'
 import './styles/glass.css'
@@ -22,8 +24,10 @@ const qc = new QueryClient({
 })
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
-  return isAuthenticated() ? <>{children}</> : <Navigate to="/quiz" replace />
+  const session = useSession()
+  if (session === undefined) return null
+  if (session) return <>{children}</>
+  return <Navigate to={localStorage.getItem('kairos_quiz_visto') ? '/login' : '/quiz'} replace />
 }
 
 function App() {
@@ -32,17 +36,15 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/quiz" element={<QuizGate />} />
+          <Route path="/login" element={<Login />} />
           <Route path="/" element={<RequireAuth><ShellLayout /></RequireAuth>}>
             <Route index element={<Home />} />
             <Route path="cartas" element={<Cartas />} />
             <Route path="album" element={<Album />} />
             <Route path="desejos" element={<Desejos />} />
             <Route path="metas" element={<Metas />} />
-            <Route path="lugares" element={<Lugares />} />
-            <Route path="restaurantes" element={<Restaurantes />} />
-            <Route path="timeline" element={<Timeline />} />
+            <Route path="roles" element={<Roles />} />
             <Route path="filmes" element={<Filmes />} />
-            <Route path="playlist" element={<Playlist />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
