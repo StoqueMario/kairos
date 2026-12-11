@@ -83,30 +83,6 @@
 
 .accent { color: var(--accent-primary); }
 
-/* ── Flores ──────────────────────────────────────────────────────────────── */
-.flowers-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-.flowers-layer.is-fixed { position: fixed; }
-
-.flower {
-  position: absolute;
-  font-size: 2.4rem;
-  user-select: none;
-  will-change: transform, opacity;
-  /* Composição em GPU; sem filter/text-shadow para não re-rasterizar o glifo colorido a cada frame */
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  opacity: 0.7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flower { animation: none !important; }
-}
-
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .hero-section-v2 {
   min-height: 100dvh;
@@ -119,9 +95,9 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(8rem, 22vw, 22rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   line-height: 0.85;
   color: transparent;
   -webkit-text-stroke: 2px var(--accent-primary);
@@ -146,18 +122,18 @@
 
 .counter-label,
 .counter-sub {
-  font-family: var(--font-hand);
+  font-family: var(--font-hand); font-weight: 500;
   color: var(--text-muted);
-  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-size: clamp(1.12rem, 3vw, 1.76rem);
   margin: 8px 0;
 }
 
 .counter-num {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   font-size: clamp(10rem, 28vw, 24rem);
   line-height: 0.85;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
   color: var(--accent-primary);
   background: linear-gradient(180deg, var(--wine-glow) 0%, var(--accent-wine) 45%, var(--accent-primary) 100%);
   -webkit-background-clip: text;
@@ -240,10 +216,24 @@
 .features-h-title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-size: clamp(2rem, 4.2vw, 3.4rem);
   letter-spacing: -0.025em;
   color: var(--text-primary);
+  max-width: 20ch;
 }
+.features-h-text {
+  margin-top: 16px;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.feat-card--mais {
+  justify-content: center;
+  border: 1px dashed var(--accent-wine);
+  background: var(--wine-soft);
+}
+.feat-card--mais h3 { color: var(--accent-wine); }
 
 .features-h-track {
   display: flex;
@@ -314,7 +304,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--accent-wine);
   font-weight: 600;
 }
 
@@ -346,9 +336,9 @@
 .gal-item figcaption {
   position: absolute;
   bottom: 10px; left: 14px;
-  font-family: var(--font-hand);
+  font-family: var(--font-hand); font-weight: 500;
   color: var(--bone, #fff);
-  font-size: 1.2rem;
+  font-size: 0.96rem;
   text-shadow: 0 2px 12px rgba(0,0,0,0.5);
 }
 
@@ -387,14 +377,14 @@
   width: min(520px, 88vw);
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   box-shadow:
     0 24px 50px -20px rgba(0, 0, 0, 0.5),
     0 0 0 1px var(--accent-aura);
 }
 .footer-quote {
-  font-family: var(--font-hand);
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: clamp(1.2rem, 2.4vw, 1.68rem);
   line-height: 1.5;
   color: var(--text-muted);
   font-style: italic;
@@ -414,3 +404,5 @@
   }
   .feat-card { scroll-snap-align: start; }
 }
+
+.feat-card-emoji { color: var(--accent-wine); }

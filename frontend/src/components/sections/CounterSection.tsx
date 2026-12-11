@@ -1,19 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from '../../lib/gsap'
-import { heroMosaic } from '../../data/placeholderPhotos'
-import FloatingFlowers from '../FloatingFlowers'
+import { heroMosaic, diasJuntos } from '../../data/placeholderPhotos'
 
-const START_DATE = new Date('2025-11-07T00:00:00')
 
 export default function CounterSection() {
   const ref = useRef<HTMLElement>(null)
-  const [days, setDays] = useState(0)
+  const [days, setDays] = useState(diasJuntos)
 
   useEffect(() => {
-    const calc = () =>
-      Math.floor((Date.now() - START_DATE.getTime()) / 86_400_000)
-    setDays(calc())
-    const id = setInterval(() => setDays(calc()), 60_000)
+    const id = setInterval(() => setDays(diasJuntos()), 60_000)
     return () => clearInterval(id)
   }, [])
 
@@ -58,7 +53,6 @@ export default function CounterSection() {
 
   return (
     <section className="section counter-section" ref={ref}>
-      <FloatingFlowers count={5} scrollParallax={false} />
 
       <div className="counter-stack">
         <p className="counter-label">já são</p>

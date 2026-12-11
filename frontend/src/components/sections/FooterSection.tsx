@@ -1,8 +1,11 @@
 import { useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { gsap } from '../../lib/gsap'
+import { marcarOnboardingVisto } from '../../data/carta'
 
 export default function FooterSection() {
   const ref = useRef<HTMLElement>(null)
+  const navigate = useNavigate()
 
   useEffect(() => {
     if (!ref.current) return
@@ -26,6 +29,16 @@ export default function FooterSection() {
           “Esqueça-me quando eu te esquecer, assim nunca me esquecerás.”
         </figcaption>
       </figure>
+
+      <button
+        className="btn-primary onboarding-fim"
+        onClick={() => {
+          marcarOnboardingVisto()
+          navigate('/')
+        }}
+      >
+        Entrar no Kairós →
+      </button>
     </section>
   )
 }

@@ -14,6 +14,7 @@ const items: Item[] = [
   { to: '/album',   label: 'Álbum' },
   { to: '/desejos', label: 'Desejos' },
   { to: '/metas',   label: 'Metas' },
+  { to: '/boas-vindas', label: 'Nossa carta' },
 ]
 
 export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -29,7 +30,7 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
       const tl = gsap.timeline()
       tl.to(root, { autoAlpha: 1, duration: 0.35, ease: 'power2.out' })
         .from(root.querySelectorAll('.drawer-link'), {
-          y: 60, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out',
+          y: 60, opacity: 0, duration: 0.55, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity',
         }, '-=0.1')
     } else {
       document.body.style.overflow = ''

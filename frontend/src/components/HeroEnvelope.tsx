@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { gsap } from '../lib/gsap'
+import { CARTA } from '../data/carta'
 import './HeroEnvelope.css'
 
 interface Props {
@@ -13,14 +14,13 @@ export default function HeroEnvelope({ onOpened }: Props) {
   const [showLetter, setShowLetter] = useState(false)
   const sectionRef = useRef<HTMLElement>(null)
 
-  // Bloqueia o scroll até a carta ser aberta ou enquanto o modal da carta estiver aberto
+  // Trava a página (scroll + menu) até a carta ser aberta e enquanto ela está aberta.
+  // A classe também desliga o Lenis (ver `prevent` no ShellLayout).
   useEffect(() => {
-    if (!opened || showLetter) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => { document.body.style.overflow = '' }
+    const travado = !opened || showLetter
+    if (!opened) window.scrollTo(0, 0)
+    document.documentElement.classList.toggle('scroll-travado', travado)
+    return () => document.documentElement.classList.remove('scroll-travado')
   }, [opened, showLetter])
 
   const handleOpen = () => {
@@ -75,7 +75,7 @@ export default function HeroEnvelope({ onOpened }: Props) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
           >
-            uma carta pra você
+            {CARTA.ocasiao}
           </motion.p>
 
           <motion.h1
@@ -101,9 +101,10 @@ export default function HeroEnvelope({ onOpened }: Props) {
             onClick={handleOpen}
             role="button"
             tabIndex={0}
-            aria-label="Abrir carta"
+            aria-label={opened ? "Ler a carta de novo" : "Abrir carta"}
             onKeyDown={(e) => e.key === 'Enter' && handleOpen()}
           >
+            {opened && !showLetter && <div className="envelope-peek">sua carta</div>}
             {/* Corpo do envelope */}
             <div className="envelope-body">
               {/* Aba inferior */}
@@ -134,7 +135,6 @@ export default function HeroEnvelope({ onOpened }: Props) {
             </div>
           </div>
 
-          {/* Carta intermedi\u00e1ria removida \u2014 clique no envelope abre direto o modal */}
           </motion.div>
         </div>
 
@@ -145,7 +145,7 @@ export default function HeroEnvelope({ onOpened }: Props) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 0.6 }}
           >
-            Este é o nosso cantinho.<br />Um lugar só nosso.
+            {CARTA.presente.split('\n').map((l, i) => <span key={i}>{l}<br /></span>)}
           </motion.p>
         )}
       </div>
@@ -180,42 +180,24 @@ export default function HeroEnvelope({ onOpened }: Props) {
                 {/* Foto do casal no topo da carta (polaroid) */}
                 <div className="letter-modal-photo">
                   <img src="/img1.jpg" alt="Nós" />
-                  <span className="letter-modal-photo-caption">eu & você 💚</span>
+                  <span className="letter-modal-photo-caption">eu & você</span>
                 </div>
 
+                <p className="letter-modal-ocasiao">{CARTA.titulo}</p>
                 <p className="letter-modal-date">
                   {new Date().toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}
                 </p>
                 
-                <h2 className="letter-modal-greeting">Minha querida Yasmin,</h2>
-                
+                <h2 className="letter-modal-greeting">{CARTA.saudacao}</h2>
+
                 <div className="letter-modal-body">
-                  <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam
-                    porttitor magna eu ante sollicitudin vulputate. Cras dictum arcu
-                    non nisi lacinia, tristique semper tortor finibus.
-                  </p>
-                  <p>
-                    Donec finibus, mi sed finibus eleifend, lectus magna sodales ligula,
-                    a congue ligula lectus a nunc. In a pretium purus. Sed molestie
-                    ligula eget sem luctus, sed porta est molestie.
-                  </p>
-                  <p>
-                    Curabitur imperdiet, urna eget vestibulum maximus, justo purus
-                    aliquet magna, nec dictum mi diam in augue. Vivamus non sem et diam
-                    laoreet hendrerit id vitae leo.
-                  </p>
-                  <p>
-                    Quisque et purus vel sapien commodo sodales a eget eros. Duis
-                    consequat metus nibh, in tincidunt dui dictum non. Mauris feugiat
-                    ante nec tellus accumsan pulvinar.
-                  </p>
+                  {CARTA.paragrafos.map((p, i) => <p key={i}>{p}</p>)}
                 </div>
 
                 <p className="letter-modal-signature">
                   Com todo o meu amor,
                   <br />
-                  <span className="signature-name">K. 💚</span>
+                  <span className="signature-name">{CARTA.assinatura}</span>
                 </p>
               </div>
             </motion.div>

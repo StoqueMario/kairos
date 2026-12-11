@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
-import { useDropzone } from 'react-dropzone'
-import { X, Upload, Eye } from 'lucide-react'
+import { X, Eye, Mail, FileText } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { gsap } from '../lib/gsap'
 import { supabase, uploadArquivo, useSignedUrl, useTabela } from '../lib/supabase'
-import { Modal } from '../components/ui'
+import { FiltroPeriodo, Modal } from '../components/ui'
+import { noPeriodo, type Periodo } from '../lib/periodo'
 import PageHeader from '../components/PageHeader'
+import Carregando from '../components/Carregando'
+import UploadPasta from '../components/UploadPasta'
 import './Cartas.css'
 
 interface Carta {
@@ -17,13 +19,15 @@ interface Carta {
   path: string
   tipo_arquivo: 'image' | 'pdf'
   data: string | null
+  created_at: string
 }
 
 const VAZIO = { titulo: '', descricao: '', data: '' }
 
 export default function Cartas() {
-  const { itens: cartas, add, del } = useTabela<Carta>('cartas')
+  const { itens: cartas, carregando, add, del } = useTabela<Carta>('cartas')
   const [showForm, setShowForm] = useState(false)
+  const [periodo, setPeriodo] = useState<Periodo>('tudo')
   const [viewing, setViewing] = useState<Carta | null>(null)
   const [form, setForm] = useState(VAZIO)
   const [file, setFile] = useState<File | null>(null)
@@ -54,7 +58,7 @@ export default function Cartas() {
       setShowForm(false)
       setFile(null)
       setForm(VAZIO)
-      toast.success('Carta guardada 💚')
+      toast.success('Carta guardada')
     },
     onError: () => toast.error('Erro ao salvar carta'),
   })
@@ -65,11 +69,6 @@ export default function Cartas() {
     del.mutate(c.id, { onSuccess: () => toast.success('Carta removida') })
   }
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: { 'image/*': [], 'application/pdf': ['.pdf'] },
-    maxFiles: 1,
-    onDrop: ([f]) => f && setFile(f),
-  })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -80,20 +79,20 @@ export default function Cartas() {
   return (
     <div className="page-wrapper">
       <PageHeader
-        emoji="💌"
         title="Cartas"
-        subtitle="Tudo que a Mariduana colocou no papel"
+        subtitle="Tudo que o Mariduana colocou no papel"
         action={{ label: '+ Nova carta', onClick: () => setShowForm(true) }}
       />
 
+      <div className="filtros"><FiltroPeriodo valor={periodo} onChange={setPeriodo} /></div>
       <div className="cartas-grid">
-        {cartas.map((c) => (
+        {cartas.filter((c) => noPeriodo(c.data || c.created_at, periodo)).map((c) => (
           <CartaCard key={c.id} c={c} onView={() => setViewing(c)} onDelete={() => apagar(c)} />
         ))}
 
-        {cartas.length === 0 && (
+        {carregando ? <Carregando /> : cartas.length === 0 && (
           <div className="empty-state">
-            <span>💌</span>
+            <span><Mail size={40} strokeWidth={1.5} /></span>
             <p>Nenhuma carta ainda.<br />Adicione a primeira!</p>
           </div>
         )}
@@ -104,18 +103,7 @@ export default function Cartas() {
           <Modal onClose={() => setShowForm(false)}>
             <h3 className="modal-title">Nova Carta</h3>
             <form onSubmit={handleSubmit} className="form-stack">
-              <div {...getRootProps()} className={`dropzone ${isDragActive ? 'dropzone--active' : ''}`}>
-                <input {...getInputProps()} />
-                {file ? (
-                  <p className="dropzone-file">{file.name}</p>
-                ) : (
-                  <>
-                    <Upload size={28} color="var(--accent-primary)" />
-                    <p>Arraste ou clique para selecionar</p>
-                    <p className="dropzone-hint">JPG, PNG, PDF</p>
-                  </>
-                )}
-              </div>
+              <UploadPasta accept={{ 'image/*': [], 'application/pdf': ['.pdf'] }} arquivo={file} onArquivo={setFile} texto="Escolher a carta" dica="foto ou PDF" />
 
               <input className="form-input" placeholder="Título" value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
               <textarea className="form-input form-textarea" placeholder="Descrição (opcional)" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
@@ -136,6 +124,7 @@ export default function Cartas() {
           </Modal>
         )}
       </AnimatePresence>
+      {upload.isPending && <Carregando tela texto="Guardando a carta…" />}
     </div>
   )
 }
@@ -143,7 +132,7 @@ export default function Cartas() {
 function Arquivo({ c, grande }: { c: Carta; grande?: boolean }) {
   const url = useSignedUrl(c.path)
   if (!url) return null
-  if (c.tipo_arquivo === 'pdf') return grande ? <iframe src={url} className="modal-pdf" title="carta" /> : <div className="carta-pdf-icon">📄</div>
+  if (c.tipo_arquivo === 'pdf') return grande ? <iframe src={url} className="modal-pdf" title="carta" /> : <div className="carta-pdf-icon"><FileText size={40} strokeWidth={1.5} /></div>
   return <img src={url} alt={c.titulo ?? ''} className={grande ? 'modal-image' : 'carta-img'} />
 }
 

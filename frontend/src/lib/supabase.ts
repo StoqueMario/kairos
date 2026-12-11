@@ -66,7 +66,7 @@ export async function uploadArquivo(pasta: string, file: File) {
 export function useTabela<T extends { id: string }>(tabela: string, ordem = 'created_at', asc = false) {
   const qc = useQueryClient()
   const refresh = () => qc.invalidateQueries({ queryKey: [tabela] })
-  const onError = () => toast.error('Deu ruim ao salvar 😕')
+  const onError = () => toast.error('Deu ruim ao salvar')
   const lista = useQuery<T[]>({
     queryKey: [tabela],
     queryFn: () => q(supabase.from(tabela).select('*').order(ordem, { ascending: asc })),
@@ -78,5 +78,5 @@ export function useTabela<T extends { id: string }>(tabela: string, ordem = 'cre
     onError,
   })
   const del = useMutation({ mutationFn: (id: string) => q(supabase.from(tabela).delete().eq('id', id)), onSuccess: refresh, onError })
-  return { itens: lista.data ?? [], add, upd, del }
+  return { itens: lista.data ?? [], carregando: lista.isPending, add, upd, del }
 }

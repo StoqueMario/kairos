@@ -21,12 +21,10 @@
 .hero-leaf--tl {
   width: 340px; height: 460px;
   top: -120px; left: -120px;
-  transform: rotate(-28deg);
 }
 .hero-leaf--br {
   width: 260px; height: 360px;
   bottom: -100px; right: -80px;
-  transform: rotate(18deg);
   opacity: .06;
 }
 
@@ -41,9 +39,9 @@
 }
 
 .hero-eyebrow {
-  font-family: var(--font-hand);
-  font-size: 1.2rem;
-  color: var(--green-500);
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.96rem;
+  color: var(--wine-600);
   margin-bottom: 4px;
 }
 
@@ -57,8 +55,8 @@
 }
 
 .hero-description {
-  font-family: var(--font-hand);
-  font-size: 1.15rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.92rem;
   color: var(--ink-muted);
   margin-top: 24px;
   line-height: 1.8;
@@ -140,12 +138,12 @@
   transform: translate(-50%, -50%);
   width: 48px;
   height: 48px;
-  background: var(--green-500);
+  background: var(--wine-600);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(74,128,64,.4);
+  box-shadow: 0 2px 8px rgba(101,28,50,.45);
   z-index: 4;
 }
 .envelope-seal-letter {
@@ -160,8 +158,8 @@
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-hand);
-  font-size: .95rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.76rem;
   color: var(--ink-faint);
   white-space: nowrap;
   z-index: 5;
@@ -280,8 +278,8 @@
   color: var(--green-400);
 }
 .letter-photo-placeholder p {
-  font-family: var(--font-hand);
-  font-size: .9rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.72rem;
   color: var(--ink-faint);
 }
 
@@ -301,7 +299,7 @@
   display: inline-block;
   font-family: var(--font-display);
   font-size: 4.6rem;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   min-width: 2.7rem;
   text-align: center;
@@ -319,15 +317,15 @@
 }
 
 .letter-counter-label {
-  font-family: var(--font-hand);
-  font-size: 1.35rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 1.08rem;
   color: var(--ink-muted);
   letter-spacing: 0.01em;
 }
 
 .letter-since {
-  font-family: var(--font-hand);
-  font-size: 1.05rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.84rem;
   color: var(--ink-faint);
   display: flex;
   align-items: center;
@@ -346,8 +344,8 @@
 .letter-since::before { transform: scaleX(-1); }
 
 .letter-read-badge {
-  font-family: var(--font-hand);
-  font-size: 1.4rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 1.12rem;
   color: #fff;
   margin-top: 4px;
   padding: 12px 28px;
@@ -405,8 +403,8 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 48px 36px 40px;
-  overflow-y: auto;
+  padding: 28px 24px;
+  overflow: hidden;
 }
 
 /* Moldura decorativa interna fininha */
@@ -427,12 +425,11 @@
   padding: 12px 12px 0;
   border-radius: 6px;
   box-shadow: var(--shadow-md), 0 12px 28px rgba(20, 40, 16, 0.18);
-  transform: rotate(-2.5deg);
   transition: transform 0.4s var(--ease-smooth);
   margin-bottom: 4px;
 }
 .letter-modal-photo:hover {
-  transform: rotate(0deg) scale(1.02);
+  transform: scale(1.02);
 }
 .letter-modal-photo img {
   display: block;
@@ -443,8 +440,8 @@
 }
 .letter-modal-photo-caption {
   display: block;
-  font-family: var(--font-hand);
-  font-size: 1.15rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.92rem;
   color: var(--ink-muted);
   text-align: center;
   padding: 10px 0 12px;
@@ -470,17 +467,19 @@
 .letter-modal-close:hover {
   background: var(--green-100);
   color: var(--green-700);
-  transform: rotate(90deg);
 }
 
 .letter-modal-content {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 12px 12px;
   display: flex;
   flex-direction: column;
   gap: 20px;
-  font-family: var(--font-hand);
+  font-family: var(--font-hand); font-weight: 500;
   color: var(--ink-muted);
   line-height: 2;
-  font-size: 1.35rem;
+  font-size: 1.08rem;
   text-align: left;
 }
 
@@ -493,7 +492,7 @@
 
 .letter-modal-greeting {
   font-family: var(--font-hand);
-  font-size: 1.8rem;
+  font-size: 1.44rem;
   color: var(--green-700);
   font-weight: 600;
 }
@@ -547,7 +546,7 @@
   .letter-counter-label { font-size: 1.2rem; }
   
   .letter-modal-paper {
-    padding: 36px 22px 28px;
+    padding: 22px 14px;
   }
   .letter-modal-content {
     font-size: 1.2rem;
@@ -580,4 +579,71 @@
   .envelope-parallax-wrapper {
     width: 280px;
   }
+}
+
+/* ── Página travada até abrir a carta ───────────────────────────────────── */
+html.scroll-travado,
+html.scroll-travado body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html.scroll-travado .shell-floating,
+html.scroll-travado .scroll-progress {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Envelope chacoalha no hover ────────────────────────────────────────── */
+@keyframes envelope-shake {
+  0%, 60%, 100% { transform: translateX(0); }
+  10%, 30%      { transform: translateX(-8px); }
+  20%, 40%      { transform: translateX(8px); }
+  50%           { transform: translateX(-3px); }
+}
+@media (hover: hover) {
+  .envelope:not(.envelope--open):hover .envelope-body {
+    animation: envelope-shake 1s ease-in-out infinite;
+  }
+}
+
+/* ── Depois de aberta: carta sai do envelope pra mostrar que dá pra reler ── */
+.envelope-body { z-index: 1; }
+.envelope-peek {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 0;
+  height: 70%;
+  z-index: 0;
+  background: var(--paper);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  justify-content: center;
+  padding-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--wine-600);
+  transform: translateY(-30%);
+  /* uma vez só: sai alta e volta pro envelope, depois fica parada */
+  animation: envelope-peek-volta 0.9s var(--ease-out);
+  transition: transform 0.3s var(--ease-smooth);
+  cursor: pointer;
+}
+@keyframes envelope-peek-volta {
+  from { transform: translateY(-75%); }
+  to   { transform: translateY(-30%); }
+}
+@media (hover: hover) {
+  .envelope--open:hover .envelope-peek { transform: translateY(-40%); }
+}
+.envelope-wrapper--opened { cursor: pointer; }
+
+.letter-modal-ocasiao {
+  display: inline-block;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--bone); background: var(--wine-600);
+  padding: 4px 10px; border-radius: var(--radius-sm);
+  margin-bottom: 12px;
 }

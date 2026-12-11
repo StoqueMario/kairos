@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { AnimatePresence } from 'framer-motion'
-import { useDropzone } from 'react-dropzone'
-import { X, Upload } from 'lucide-react'
+import { X, Images } from 'lucide-react'
 import toast from 'react-hot-toast'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import { supabase, uploadArquivo, useSignedUrl, useTabela } from '../lib/supabase'
-import { Modal } from '../components/ui'
+import { FiltroPeriodo, Modal } from '../components/ui'
+import { noPeriodo, type Periodo } from '../lib/periodo'
 import PageHeader from '../components/PageHeader'
+import Carregando from '../components/Carregando'
+import UploadPasta from '../components/UploadPasta'
 import '../components/PageHeader.css'
 
 interface Foto {
@@ -16,15 +18,17 @@ interface Foto {
   legenda: string | null
   evento: string | null
   tirada_em: string | null
+  created_at: string
 }
 
 const VAZIO = { legenda: '', evento: '', tirada_em: '' }
 
 export default function Album() {
   const [showForm, setShowForm] = useState(false)
+  const [periodo, setPeriodo] = useState<Periodo>('tudo')
   const [form, setForm] = useState(VAZIO)
   const [file, setFile] = useState<File | null>(null)
-  const { itens: fotos, add, del } = useTabela<Foto>('fotos', 'tirada_em')
+  const { itens: fotos, carregando, add, del } = useTabela<Foto>('fotos', 'tirada_em')
 
   // Batch reveal: fotos escalam de 0.82 pra 1 quando entram na viewport
   useEffect(() => {
@@ -55,7 +59,7 @@ export default function Album() {
       setShowForm(false)
       setFile(null)
       setForm(VAZIO)
-      toast.success('Foto adicionada 📸')
+      toast.success('Foto adicionada')
     },
     onError: () => toast.error('Erro ao enviar foto'),
   })
@@ -66,11 +70,6 @@ export default function Album() {
     del.mutate(f.id)
   }
 
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept: { 'image/*': [] },
-    maxFiles: 1,
-    onDrop: ([f]) => f && setFile(f),
-  })
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -79,21 +78,23 @@ export default function Album() {
   }
 
   // Agrupa por evento
-  const events = [...new Set(fotos.map((f) => f.evento || 'Sem evento'))]
+  const visiveis = fotos.filter((f) => noPeriodo(f.tirada_em ?? f.created_at, periodo))
+  const events = [...new Set(visiveis.map((f) => f.evento || 'Sem evento'))]
 
   return (
     <div className="page-wrapper">
-      <PageHeader emoji="📸" title="Álbum" subtitle="Todas as memórias da Mariduana" action={{ label: '+ Foto', onClick: () => setShowForm(true) }} />
+      <PageHeader title="Álbum" subtitle="Todas as memórias do Mariduana" action={{ label: '+ Foto', onClick: () => setShowForm(true) }} />
+      <div className="filtros"><FiltroPeriodo valor={periodo} onChange={setPeriodo} /></div>
 
-      {fotos.length === 0 && (
-        <div className="empty-state"><span>📷</span><p>Nenhuma foto ainda.<br />Começa a guardar as memórias!</p></div>
+      {carregando ? <Carregando /> : fotos.length === 0 && (
+        <div className="empty-state"><span><Images size={40} strokeWidth={1.5} /></span><p>Nenhuma foto ainda.<br />Começa a guardar as memórias!</p></div>
       )}
 
       {events.map((event) => (
         <section key={event} className="album-section">
           <h2 className="album-section-title">{event}</h2>
           <div className="album-grid">
-            {fotos.filter((f) => (f.evento || 'Sem evento') === event).map((f) => (
+            {visiveis.filter((f) => (f.evento || 'Sem evento') === event).map((f) => (
               <FotoItem key={f.id} f={f} onDelete={() => apagar(f)} />
             ))}
           </div>
@@ -105,10 +106,7 @@ export default function Album() {
           <Modal onClose={() => setShowForm(false)}>
               <h3 className="modal-title">Nova Foto</h3>
               <form onSubmit={handleSubmit} className="form-stack">
-                <div {...getRootProps()} className={`dropzone ${isDragActive ? 'dropzone--active' : ''}`}>
-                  <input {...getInputProps()} />
-                  {file ? <p className="dropzone-file">{file.name}</p> : (<><Upload size={28} color="var(--accent-primary)" /><p>Selecionar foto</p></>)}
-                </div>
+                <UploadPasta accept={{ 'image/*': [] }} arquivo={file} onArquivo={setFile} texto="Escolher a foto" />
                 <input className="form-input" placeholder="Legenda" value={form.legenda} onChange={(e) => setForm({ ...form, legenda: e.target.value })} />
                 <input className="form-input" placeholder="Evento (ex: Primeiro encontro)" value={form.evento} onChange={(e) => setForm({ ...form, evento: e.target.value })} />
                 <input className="form-input" type="date" value={form.tirada_em} onChange={(e) => setForm({ ...form, tirada_em: e.target.value })} />
@@ -117,6 +115,7 @@ export default function Album() {
           </Modal>
         )}
       </AnimatePresence>
+      {upload.isPending && <Carregando tela texto="Enviando a foto…" />}
     </div>
   )
 }

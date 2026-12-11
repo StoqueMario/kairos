@@ -1,0 +1,98 @@
+/*
+ * From Uiverse.io by 3bdel3ziz-T - https://uiverse.io/3bdel3ziz-T/short-warthog-21
+ * MIT License, Copyright (c) Ma7moud344, 3bdel3ziz-T (3bdel3zizT)
+ */
+.upload-pasta {
+  --transition: 350ms;
+  --folder-W: 120px;
+  --folder-H: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 10px;
+  margin-top: 24px;               /* espaço para a pasta que sobe acima da caixa */
+  background: linear-gradient(135deg, var(--wine-500), var(--wine-700));
+  border-radius: var(--radius-xl);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  height: calc(var(--folder-H) * 1.7);
+  position: relative;
+  cursor: pointer;
+}
+.upload-pasta:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
+
+.upload-pasta-folder {
+  position: absolute;
+  top: -20px;
+  left: calc(50% - 60px);
+  transition: transform var(--transition) ease;
+}
+.upload-pasta-folder:hover { transform: scale(1.05); }
+
+.upload-pasta-front,
+.upload-pasta-back {
+  position: absolute;
+  transition: transform var(--transition);
+  transform-origin: bottom center;
+}
+
+.upload-pasta-back::before,
+.upload-pasta-back::after {
+  content: "";
+  display: block;
+  background-color: white;
+  opacity: 0.5;
+  width: var(--folder-W);
+  height: var(--folder-H);
+  position: absolute;
+  transform-origin: bottom center;
+  border-radius: 15px;
+  transition: transform 350ms;
+  z-index: 0;
+}
+
+.upload-pasta:hover .upload-pasta-back::before,
+.upload-pasta--aberta .upload-pasta-back::before { transform: rotateX(-5deg) skewX(5deg); }
+.upload-pasta:hover .upload-pasta-back::after,
+.upload-pasta--aberta .upload-pasta-back::after { transform: rotateX(-15deg) skewX(12deg); }
+
+.upload-pasta-front { z-index: 1; }
+.upload-pasta:hover .upload-pasta-front,
+.upload-pasta--aberta .upload-pasta-front { transform: rotateX(-40deg) skewX(15deg); }
+
+.upload-pasta-tip {
+  background: linear-gradient(135deg, var(--wine-300), var(--wine-400));
+  width: 80px;
+  height: 20px;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: absolute;
+  top: -10px;
+  z-index: 2;
+}
+
+.upload-pasta-cover {
+  background: linear-gradient(135deg, var(--green-300), var(--green-500));
+  width: var(--folder-W);
+  height: var(--folder-H);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+}
+
+.upload-pasta-label {
+  font-size: 1.1em;
+  color: #ffffff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  transition: background var(--transition) ease;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 10px 35px;
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.upload-pasta-label small { font-size: 0.75em; opacity: 0.8; }
+.upload-pasta:hover .upload-pasta-label { background: rgba(255, 255, 255, 0.4); }

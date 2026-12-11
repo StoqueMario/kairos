@@ -1,0 +1,100 @@
+/*
+ * From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/young-crab-50
+ * MIT License, Copyright (c) cssbuttons-io (cssbuttons.io), adamgiebl (Adam Giebl)
+ *
+ * Adaptado: aplicado aos botões principais do Kairos (.btn-primary e botões do quiz/login).
+ * A cor vem de --botao-cor (vinho da paleta) em vez do #333 original.
+ * Importado por último no App para vencer os estilos antigos desses botões.
+ */
+.btn-primary,
+.quiz-btn-primary,
+.quiz-prize-btn {
+  --botao-cor: var(--wine-500);
+  padding: .8rem 1.5rem;
+  font-size: 18px;
+  background-color: var(--botao-cor);
+  color: #fff;
+  text-shadow: 0 2px 0 rgb(0 0 0 / 25%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 1;
+  user-select: none;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: unset;
+  text-decoration: none;
+  font-weight: 900;
+  transition: all 0.7s cubic-bezier(0,.8,.26,.99);
+}
+
+.btn-primary::before,
+.quiz-btn-primary::before,
+.quiz-prize-btn::before {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: '';
+  transition: .7s cubic-bezier(0,.8,.26,.99);
+  z-index: -1;
+  background-color: var(--botao-cor) !important;
+  box-shadow: 0 -4px rgb(0 0 0 / 50%) inset, 0 4px rgb(255 255 255 / 20%) inset, -4px 0 rgb(255 255 255 / 20%) inset, 4px 0 rgb(0 0 0 / 50%) inset;
+}
+
+.btn-primary::after,
+.quiz-btn-primary::after,
+.quiz-prize-btn::after {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  content: '';
+  box-shadow: 0 4px 0 0 rgb(0 0 0 / 15%);
+  transition: .7s cubic-bezier(0,.8,.26,.99);
+}
+
+.btn-primary:hover::before,
+.quiz-btn-primary:hover::before,
+.quiz-prize-btn:hover::before {
+  box-shadow: 0 -4px rgb(0 0 0 / 50%) inset, 0 4px rgb(255 255 255 / 20%) inset, -4px 0 rgb(255 255 255 / 20%) inset, 4px 0 rgb(0 0 0 / 50%) inset;
+}
+
+.btn-primary:hover::after,
+.quiz-btn-primary:hover::after,
+.quiz-prize-btn:hover::after {
+  box-shadow: 0 4px 0 0 rgb(0 0 0 / 15%);
+}
+
+.btn-primary:active,
+.quiz-btn-primary:active,
+.quiz-prize-btn:active {
+  transform: translateY(4px);
+}
+
+.btn-primary:active::after,
+.quiz-btn-primary:active::after,
+.quiz-prize-btn:active::after {
+  box-shadow: 0 0px 0 0 rgb(0 0 0 / 15%);
+}
+
+/* Kairos: estado desabilitado (salvando…) */
+.btn-primary:disabled,
+.quiz-btn-primary:disabled,
+.quiz-prize-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+
+/* Kairos: versões menores (cards, atalhos) */
+.btn-primary.btn-sm,
+.dash-atalhos .btn-primary,
+.page-header-acao { font-size: 14px; padding: .6rem 1.1rem; }

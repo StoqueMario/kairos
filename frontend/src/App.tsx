@@ -6,7 +6,10 @@ import { useSession } from './lib/supabase'
 import ShellLayout from './components/ShellLayout'
 import QuizGate from './pages/QuizGate'
 import Login from './pages/Login'
+import Carregando from './components/Carregando'
 import Home from './pages/Home'
+import Dashboard from './pages/Dashboard'
+import { onboardingVisto } from './data/carta'
 import Cartas from './pages/Cartas'
 import Album from './pages/Album'
 import { Desejos, Metas } from './pages/Lists'
@@ -18,6 +21,8 @@ import './styles/glass.css'
 import './styles/noise.css'
 import './components/PageHeader.css'
 import './pages/features.css'
+import './styles/botao.css'
+import './styles/cir.css'
 
 const qc = new QueryClient({
   defaultOptions: { queries: { retry: 1, staleTime: 30_000 } },
@@ -25,9 +30,14 @@ const qc = new QueryClient({
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const session = useSession()
-  if (session === undefined) return null
+  if (session === undefined) return <Carregando tela texto="Abrindo o Kairós…" />
   if (session) return <>{children}</>
   return <Navigate to={localStorage.getItem('kairos_quiz_visto') ? '/login' : '/quiz'} replace />
+}
+
+// Decide na hora (não no carregamento): já viu a carta atual → painel; senão → onboarding.
+function Inicio() {
+  return onboardingVisto() ? <Dashboard /> : <Navigate to="/boas-vindas" replace />
 }
 
 function App() {
@@ -38,7 +48,8 @@ function App() {
           <Route path="/quiz" element={<QuizGate />} />
           <Route path="/login" element={<Login />} />
           <Route path="/" element={<RequireAuth><ShellLayout /></RequireAuth>}>
-            <Route index element={<Home />} />
+            <Route index element={<Inicio />} />
+            <Route path="boas-vindas" element={<Home />} />
             <Route path="cartas" element={<Cartas />} />
             <Route path="album" element={<Album />} />
             <Route path="desejos" element={<Desejos />} />
@@ -57,7 +68,7 @@ function App() {
             background: 'var(--bg-elevated)',
             color: 'var(--text-primary)',
             border: '1px solid var(--border-soft)',
-            borderRadius: '14px',
+            borderRadius: '6px',
             backdropFilter: 'blur(12px)',
           },
         }}

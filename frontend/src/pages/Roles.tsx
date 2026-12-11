@@ -1,35 +1,43 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, MapPin } from 'lucide-react'
+import { X, MapPin, UtensilsCrossed, Ticket } from 'lucide-react'
 import { useMe, useTabela } from '../lib/supabase'
 import PageHeader from '../components/PageHeader'
-import { Abas, Modal, NotaDupla } from '../components/ui'
+import Carregando from '../components/Carregando'
+import { Abas, FiltroPeriodo, Modal, NotaDupla } from '../components/ui'
+import { noPeriodo, type Periodo } from '../lib/periodo'
 
 interface Role {
   id: string; nome: string; tipo: 'restaurante' | 'passeio'; categoria: string | null; cidade: string | null
   endereco: string | null; maps_url: string | null; notas: string | null; feito: boolean; feito_em: string | null
-  nota_yasmin: number | null; nota_mario: number | null
+  nota_yasmin: number | null; nota_mario: number | null; created_at: string
 }
 
 const VAZIO = { nome: '', categoria: '', cidade: '', endereco: '', maps_url: '', notas: '' }
 
 export default function Roles() {
   const me = useMe()
-  const { itens, add, upd, del } = useTabela<Role>('roles')
+  const { itens, carregando, add, upd, del } = useTabela<Role>('roles')
   const [tipo, setTipo] = useState<Role['tipo']>('restaurante')
   const [feito, setFeito] = useState<'nao' | 'sim'>('nao')
-  const [form, setForm] = useState<typeof VAZIO | null>(null)
+  const [periodo, setPeriodo] = useState<Periodo>('tudo')
+  const [params] = useSearchParams()
+  const [form, setForm] = useState<typeof VAZIO | null>(params.has('novo') ? VAZIO : null)
 
-  const lista = itens.filter((r) => r.tipo === tipo && r.feito === (feito === 'sim'))
+  const lista = itens.filter((r) => r.tipo === tipo && r.feito === (feito === 'sim') && noPeriodo(r.feito_em ?? r.created_at, periodo))
   const set = (k: keyof typeof VAZIO) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form!, [k]: e.target.value })
 
   return (
     <div className="page-wrapper">
-      <PageHeader emoji="🗺️" title="Rolês" subtitle="Onde a Mariduana quer ir" action={{ label: '+ Rolê', onClick: () => setForm(VAZIO) }} />
+      <PageHeader title="Rolês" subtitle="Onde o Mariduana quer ir" action={{ label: '+ Rolê', onClick: () => setForm(VAZIO) }} />
 
       <div className="list-container">
-        <Abas opcoes={[['restaurante', '🍽️ Restaurantes'], ['passeio', '🎢 Passeios']]} valor={tipo} onChange={setTipo} />
-        <Abas opcoes={[['nao', 'Quero ir'], ['sim', 'Já fomos ✓']]} valor={feito} onChange={setFeito} />
+        <div className="filtros">
+          <Abas opcoes={[['restaurante', 'Restaurantes'], ['passeio', 'Passeios']]} valor={tipo} onChange={setTipo} />
+          <Abas cor="verde" opcoes={[['nao', 'Quero ir'], ['sim', 'Já fomos']]} valor={feito} onChange={setFeito} />
+          <FiltroPeriodo valor={periodo} onChange={setPeriodo} />
+        </div>
 
         {lista.map((r, i) => (
           <motion.div key={r.id} className="place-card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} layout>
@@ -56,10 +64,10 @@ export default function Roles() {
           </motion.div>
         ))}
 
-        {lista.length === 0 && (
+        {carregando ? <Carregando /> : lista.length === 0 && (
           <div className="empty-state">
-            <span>{tipo === 'restaurante' ? '🍽️' : '🎢'}</span>
-            <p>{feito === 'sim' ? 'A Mariduana ainda não foi em nenhum aqui.' : 'Lista vazia. Bora sonhar um rolê?'}</p>
+            <span>{tipo === 'restaurante' ? <UtensilsCrossed size={40} strokeWidth={1.5} /> : <Ticket size={40} strokeWidth={1.5} />}</span>
+            <p>{feito === 'sim' ? 'O Mariduana ainda não foi em nenhum aqui.' : 'Lista vazia. Bora sonhar um rolê?'}</p>
           </div>
         )}
       </div>
@@ -88,6 +96,7 @@ export default function Roles() {
           </Modal>
         )}
       </AnimatePresence>
+      {add.isPending && <Carregando tela texto="Salvando…" />}
     </div>
   )
 }

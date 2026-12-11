@@ -38,3 +38,7 @@ export const featurePreviewPhotos: Record<string, string> = {
   desejos:      '/img8.jpg',
   metas:        '/img9.jpg',
 }
+
+// Início do namoro (usado no contador do onboarding e no painel)
+export const COMECO = new Date('2025-11-07T00:00:00')
+export const diasJuntos = () => Math.floor((Date.now() - COMECO.getTime()) / 86_400_000)

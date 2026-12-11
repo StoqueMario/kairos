@@ -98,8 +98,8 @@
 .list-del:hover { color: #e74c3c; transform: scale(1.2); }
 
 .list-divider {
-  font-family: var(--font-hand);
-  font-size: 1.2rem;
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.96rem;
   color: var(--text-faint);
   margin: 24px 0 8px;
 }
@@ -129,7 +129,7 @@
 .meta-info { flex: 1; }
 .meta-title { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--text-primary); letter-spacing: -0.01em; }
 .meta-desc { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
-.meta-deadline { font-size: 0.85rem; color: var(--text-faint); margin-top: 6px; font-family: var(--font-hand); }
+.meta-deadline { font-size: 0.68rem; color: var(--text-faint); margin-top: 6px; font-family: var(--font-hand); font-weight: 500; }
 
 .meta-progress-row { display: flex; align-items: center; gap: 12px; }
 .meta-bar {
@@ -186,7 +186,7 @@
 .place-content { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
 .place-name { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; color: var(--text-primary); letter-spacing: -0.01em; }
 .place-location { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
-.place-desc { font-size: 0.9rem; color: var(--text-faint); margin-top: 8px; font-family: var(--font-hand); line-height: 1.55; }
+.place-desc { font-size: 0.72rem; color: var(--text-faint); margin-top: 8px; font-family: var(--font-hand); font-weight: 500; line-height: 1.55; }
 .place-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
 .wish-stars { display: flex; gap: 2px; }
 
@@ -274,10 +274,10 @@
 }
 
 .timeline-date {
-  font-size: 0.85rem;
+  font-size: 0.68rem;
   color: var(--accent-primary);
   margin-bottom: 6px;
-  font-family: var(--font-hand);
+  font-family: var(--font-hand); font-weight: 500;
   letter-spacing: 0.04em;
 }
 .timeline-title {
@@ -344,9 +344,9 @@
   right: 0;
   background: linear-gradient(transparent, rgba(0,0,0,0.75));
   color: var(--bone, #fff);
-  font-size: 0.85rem;
+  font-size: 0.68rem;
   padding: 28px 14px 12px;
-  font-family: var(--font-hand);
+  font-family: var(--font-hand); font-weight: 500;
 }
 .album-del {
   position: absolute;
@@ -368,64 +368,25 @@
 .album-item:hover .album-del { opacity: 1; }
 .album-del:hover { background: #e74c3c; }
 
-/* ── Filter tabs (glass pills) ───────────────────────────────────────────── */
-.filter-tabs {
-  display: flex;
-  gap: 8px;
-  padding: 0 clamp(20px, 6vw, 96px) 24px;
-  flex-wrap: wrap;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-.filter-tab {
-  padding: 8px 18px;
-  font-size: 0.85rem;
-  border-radius: var(--radius-pill);
-  border: 1.5px solid var(--border-medium);
-  background: var(--bg-glass);
-  backdrop-filter: blur(12px);
-  color: var(--text-muted);
-  transition: all 0.25s var(--ease-smooth);
-  font-weight: 500;
-  text-transform: lowercase;
-  letter-spacing: 0.04em;
-}
-.filter-tab:hover {
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-}
-.filter-tab--active {
-  background: var(--accent-primary);
-  color: var(--text-invert);
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 4px var(--accent-aura);
-}
 
 @media (max-width: 768px) {
   .list-container,
   .timeline-container { padding: 0 20px; }
-  .filter-tabs { padding: 0 20px 18px; }
   .album-grid { padding: 0 20px; grid-template-columns: repeat(2, 1fr); }
   .album-section-title { padding: 0 20px; }
   .timeline-line { left: 50px; }
 }
 
 /* ── Rolês / Filmes ──────────────────────────────────────────────────────── */
-.list-container .filter-tabs { padding: 0 0 4px; margin: 0; }
-.filter-tabs + .filter-tabs .filter-tab--active {
-  background: var(--accent-wine);
-  border-color: var(--accent-wine);
-  box-shadow: 0 0 0 4px var(--wine-soft);
-  color: var(--bone);
-}
 .btn-sm { padding: 8px 18px; font-size: 0.85rem; }
 .form-input--sm { width: auto; padding: 6px 10px; font-size: 0.8rem; }
 .role-maps { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; color: var(--accent-wine); font-weight: 600; }
 
 .nota-dupla {
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  display: flex; flex-direction: column; gap: 12px;
   margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--border-medium);
 }
+.nota-dupla-linha { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .nota-chip {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px; border-radius: var(--radius-pill);
@@ -443,4 +404,112 @@
   margin-left: auto; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700;
   background: linear-gradient(90deg, var(--accent-wine), var(--accent-primary));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* ── Celular / toque ─────────────────────────────────────────────────────── */
+@media (hover: none), (pointer: coarse) {
+  /* sem hover no toque: botões de apagar sempre visíveis */
+  .list-del, .carta-del, .album-del { opacity: 1 !important; }
+  /* iOS dá zoom em input com fonte < 16px */
+  .form-input, .form-input--sm, .nota-chip input { font-size: 16px; }
+}
+
+@media (max-width: 560px) {
+  .place-content { flex-direction: column; }
+  .place-actions { flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+  .add-row { flex-wrap: wrap; }
+  .add-row .form-input { min-width: 0; flex-basis: 100%; }
+  .nota-media { margin-left: 0; }
+}
+
+/* ── Nota no controle deslizante ────────────────────────────────────────── */
+.nota-slider {
+  --nota-cor: var(--accent-primary);
+  padding: 14px 16px 16px;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.nota-slider-topo { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.nota-slider-emoji { font-size: 1.8rem; line-height: 1; align-self: center; }
+.nota-slider-num {
+  font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  color: var(--nota-cor); font-variant-numeric: tabular-nums;
+  transition: color 0.2s;
+}
+.nota-slider-max { color: var(--text-faint); font-weight: 600; }
+.nota-slider--vazia .nota-slider-num { color: var(--text-faint); }
+
+.nota-slider input[type='range'] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 10px; border-radius: 999px; margin: 6px 0;
+  background: linear-gradient(90deg, var(--nota-cor) var(--nota-pct), var(--border-medium) var(--nota-pct));
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.nota-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--nota-cor);
+  box-shadow: var(--shadow-md);
+}
+.nota-slider input[type='range']::-moz-range-thumb {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--nota-cor);
+  box-shadow: var(--shadow-md);
+}
+.nota-slider input[type='range']:focus-visible { outline: 2px solid var(--nota-cor); outline-offset: 6px; }
+
+.nota-slider--compact { padding: 10px 12px 12px; }
+.nota-slider--compact .nota-slider-num { font-size: 1.8rem; }
+.nota-slider--compact .nota-slider-emoji { font-size: 1.3rem; }
+.nota-slider--compact .nota-slider-topo { margin-bottom: 4px; }
+
+/* ── Selo Mariduana ─────────────────────────────────────────────────────── */
+.selo-mariduana {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-md);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em;
+  color: var(--bone);
+  background: linear-gradient(90deg, var(--wine-600), var(--green-500));
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.12) inset, var(--shadow-sm);
+  white-space: nowrap;
+}
+
+/* ── Card de filme com cartaz ───────────────────────────────────────────── */
+.filme-card { display: flex; gap: 16px; align-items: flex-start; }
+.filme-poster {
+  flex: 0 0 84px; aspect-ratio: 2 / 3;
+  border-radius: var(--radius-md); overflow: hidden;
+  background: var(--bg-elevated); border: 1px solid var(--border-soft);
+  display: grid; place-items: center;
+  font-size: 2rem; font-weight: 800; color: var(--text-faint);
+}
+.filme-poster img { width: 100%; height: 100%; object-fit: cover; }
+.filme-info { flex: 1; min-width: 0; }
+
+/* ── Busca no TMDB ──────────────────────────────────────────────────────── */
+.tmdb-resultados {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 6px;
+  max-height: 46vh; overflow-y: auto;
+}
+.tmdb-resultados button {
+  width: 100%; display: flex; align-items: center; gap: 12px; text-align: left;
+  padding: 6px; border-radius: var(--radius-md); border: 1px solid transparent;
+}
+.tmdb-resultados button:hover, .tmdb-resultados button:focus-visible { border-color: var(--accent-primary); background: var(--bg-surface); }
+.tmdb-resultados img, .tmdb-sem-poster { width: 44px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-sm); background: var(--bg-elevated); flex-shrink: 0; }
+.tmdb-resultados strong { display: block; font-size: 0.95rem; }
+.tmdb-resultados small { color: var(--text-muted); }
+.tmdb-escolhido { display: flex; gap: 14px; align-items: center; }
+.tmdb-escolhido img { width: 72px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--radius-md); }
+.tmdb-trocar { margin-top: 8px; padding: 4px 12px; font-size: 0.8rem; }
+.tmdb-credito { margin-top: 32px; font-size: 0.75rem; color: var(--text-faint); text-align: center; }
+.tmdb-credito a { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .filme-poster { flex-basis: 64px; }
+  .filme-card .place-actions { flex-direction: row; }
 }

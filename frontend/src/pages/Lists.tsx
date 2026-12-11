@@ -1,14 +1,17 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Check } from 'lucide-react'
+import { X, Check, Star, Target } from 'lucide-react'
 import { gsap } from '../lib/gsap'
 import { useTabela } from '../lib/supabase'
 import PageHeader from '../components/PageHeader'
+import Carregando from '../components/Carregando'
+import { FiltroPeriodo } from '../components/ui'
+import { noPeriodo, type Periodo } from '../lib/periodo'
 import '../components/PageHeader.css'
 import '../pages/features.css'
 
-interface Desejo { id: string; texto: string; feito: boolean; categoria: string }
-interface Meta { id: string; titulo: string; descricao: string | null; progresso: number; feita: boolean; prazo: string | null; emoji: string }
+interface Desejo { id: string; texto: string; feito: boolean; categoria: string; created_at: string }
+interface Meta { id: string; titulo: string; descricao: string | null; progresso: number; feita: boolean; prazo: string | null; created_at: string }
 
 const categories = ['viagem', 'presente', 'experiência', 'outro']
 
@@ -17,16 +20,18 @@ const categories = ['viagem', 'presente', 'experiência', 'outro']
 export function Desejos() {
   const [text, setText] = useState('')
   const [category, setCategory] = useState('outro')
-  const { itens: desejos, add: insert, upd, del } = useTabela<Desejo>('desejos')
+  const { itens: desejos, carregando, add: insert, upd, del } = useTabela<Desejo>('desejos')
   const add = { mutate: () => insert.mutate({ texto: text, categoria: category }, { onSuccess: () => setText('') }) }
   const toggle = { mutate: (d: Desejo) => upd.mutate({ id: d.id, feito: !d.feito }) }
 
-  const done = desejos.filter((d) => d.feito)
-  const todo = desejos.filter((d) => !d.feito)
+  const [periodo, setPeriodo] = useState<Periodo>('tudo')
+  const visiveis = desejos.filter((d) => noPeriodo(d.created_at, periodo))
+  const done = visiveis.filter((d) => d.feito)
+  const todo = visiveis.filter((d) => !d.feito)
 
   return (
     <div className="page-wrapper">
-      <PageHeader emoji="⭐" title="Lista de Desejos" subtitle="Tudo que queremos ter ou fazer" />
+      <PageHeader title="Lista de Desejos" subtitle="Tudo que queremos ter ou fazer" />
 
       <div className="list-container">
         {/* Adicionar */}
@@ -37,6 +42,7 @@ export function Desejos() {
           </select>
           <button className="btn-primary" onClick={() => text && add.mutate()}>+</button>
         </div>
+        <div className="filtros"><FiltroPeriodo valor={periodo} onChange={setPeriodo} /></div>
 
         {/* Pendentes */}
         <div className="list-section">
@@ -53,7 +59,7 @@ export function Desejos() {
         {/* Completos */}
         {done.length > 0 && (
           <>
-            <p className="list-divider">Realizados ✨</p>
+            <p className="list-divider">Realizados</p>
             <div className="list-section list-section--done">
               {done.map((d) => (
                 <motion.div key={d.id} className="list-item list-item--done" layout>
@@ -68,7 +74,7 @@ export function Desejos() {
           </>
         )}
 
-        {desejos.length === 0 && <div className="empty-state"><span>⭐</span><p>Lista vazia.<br />O que a Mariduana quer?</p></div>}
+        {carregando ? <Carregando /> : desejos.length === 0 && <div className="empty-state"><span><Star size={40} strokeWidth={1.5} /></span><p>Lista vazia.<br />O que o Mariduana quer?</p></div>}
       </div>
     </div>
   )
@@ -77,12 +83,13 @@ export function Desejos() {
 // ── Metas ─────────────────────────────────────────────────────────────────────
 
 export function Metas() {
+  const [periodo, setPeriodo] = useState<Periodo>('tudo')
   const [showForm, setShowForm] = useState(false)
-  const [form, setForm] = useState({ titulo: '', descricao: '', prazo: '', emoji: '🎯' })
-  const { itens: metas, add: insert, upd, del } = useTabela<Meta>('metas')
+  const [form, setForm] = useState({ titulo: '', descricao: '', prazo: '' })
+  const { itens: metas, carregando, add: insert, upd, del } = useTabela<Meta>('metas')
   const add = {
     mutate: () => insert.mutate({ ...form, prazo: form.prazo || null }, {
-      onSuccess: () => { setShowForm(false); setForm({ titulo: '', descricao: '', prazo: '', emoji: '🎯' }) },
+      onSuccess: () => { setShowForm(false); setForm({ titulo: '', descricao: '', prazo: '' }) },
     }),
   }
 
@@ -115,13 +122,13 @@ export function Metas() {
 
   return (
     <div className="page-wrapper">
-      <PageHeader emoji="🎯" title="Metas" subtitle="Onde a Mariduana quer chegar" action={{ label: '+ Meta', onClick: () => setShowForm(true) }} />
+      <PageHeader title="Metas" subtitle="Onde o Mariduana quer chegar" action={{ label: '+ Meta', onClick: () => setShowForm(true) }} />
 
       <div className="list-container">
-        {metas.map((m, i) => (
+        <div className="filtros"><FiltroPeriodo valor={periodo} onChange={setPeriodo} /></div>
+        {metas.filter((m) => noPeriodo(m.created_at, periodo)).map((m, i) => (
           <motion.div key={m.id} className="meta-card" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.06 }} layout>
             <div className="meta-header">
-              <span className="meta-emoji">{m.emoji}</span>
               <div className="meta-info">
                 <p className="meta-title">{m.titulo}</p>
                 {m.descricao && <p className="meta-desc">{m.descricao}</p>}
@@ -139,14 +146,14 @@ export function Metas() {
               {[0, 25, 50, 75, 100].map((p) => (
                 <button key={p} className={`meta-pct-btn ${m.progresso === p ? 'meta-pct-btn--active' : ''}`}
                   onClick={() => upd.mutate({ id: m.id, progresso: p, feita: p === 100 })}>
-                  {p === 100 ? '✓' : `${p}%`}
+                  {`${p}%`}
                 </button>
               ))}
             </div>
           </motion.div>
         ))}
 
-        {metas.length === 0 && <div className="empty-state"><span>🎯</span><p>Nenhuma meta ainda.</p></div>}
+        {carregando ? <Carregando /> : metas.length === 0 && <div className="empty-state"><span><Target size={40} strokeWidth={1.5} /></span><p>Nenhuma meta ainda.</p></div>}
       </div>
 
       <AnimatePresence>
@@ -156,7 +163,6 @@ export function Metas() {
               <button className="modal-close" onClick={() => setShowForm(false)}><X size={18} /></button>
               <h3 className="modal-title">Nova Meta</h3>
               <div className="form-stack">
-                <input className="form-input" placeholder="Emoji (ex: 🏡)" value={form.emoji} onChange={(e) => setForm({ ...form, emoji: e.target.value })} style={{ width: 80 }} />
                 <input className="form-input" placeholder="Título da meta" value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} />
                 <textarea className="form-input form-textarea" placeholder="Descrição" value={form.descricao} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
                 <input className="form-input" type="date" placeholder="Prazo (opcional)" value={form.prazo} onChange={(e) => setForm({ ...form, prazo: e.target.value })} />
