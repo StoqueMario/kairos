@@ -39,7 +39,6 @@
 
 /*
   Camada intermediária estática entre o vídeo e os elementos glass.
-  Impede que backdrop-filter precise re-borrar o vídeo a cada frame.
   Z-index entre o vídeo (-10) e o conteúdo (0+).
 */
 .video-scrim {
@@ -134,11 +133,7 @@
   font-size: clamp(10rem, 28vw, 24rem);
   line-height: 0.85;
   letter-spacing: -0.03em;
-  color: var(--accent-primary);
-  background: linear-gradient(180deg, var(--wine-glow) 0%, var(--accent-wine) 45%, var(--accent-primary) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent-wine);
 }
 
 .mosaic-grid {
@@ -270,7 +265,6 @@
   right: 14px;
   font-size: 1.8rem;
   background: var(--bg-glass);
-  backdrop-filter: blur(12px);
   border-radius: 50%;
   width: 48px; height: 48px;
   display: grid; place-items: center;

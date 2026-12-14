@@ -2,15 +2,11 @@
 
 .glass {
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
-  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
   border: 1px solid var(--border-soft);
 }
 
 .glass-card {
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
-  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.4);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
@@ -25,8 +21,6 @@
 
 .glass-button {
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-glass)) saturate(1.5);
-  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(1.5);
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-pill);
   padding: 12px 22px;
@@ -48,8 +42,6 @@
 
 .glass-pill {
   background: var(--bg-glass);
-  backdrop-filter: blur(var(--blur-strong)) saturate(1.6);
-  -webkit-backdrop-filter: blur(var(--blur-strong)) saturate(1.6);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-pill);
 }

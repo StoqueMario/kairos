@@ -6,8 +6,7 @@
   position: relative;
   overflow: hidden;
   padding: 80px 24px 40px;
-  background: radial-gradient(ellipse 90% 70% at 50% -10%, var(--green-100) 0%, transparent 60%),
-              var(--cream);
+  background: var(--cream);
 }
 
 /* Folhas decorativas */
@@ -180,9 +179,7 @@
 .letter-card {
   position: relative;
   width: clamp(560px, 92vw, 720px);
-  background:
-    radial-gradient(ellipse 140% 120% at 0% 0%, rgba(214, 234, 206, 0.9) 0%, transparent 55%),
-    linear-gradient(135deg, #ffffff 0%, var(--paper) 55%, var(--cream) 100%);
+  background: var(--paper);
   border-radius: var(--radius-xl);
   padding: 26px;
   box-shadow:
@@ -210,32 +207,14 @@
   text-align: center;
 }
 
-/* Aura/glow pulsante atrás do card */
-.letter-card::before {
-  content: '';
-  position: absolute;
-  inset: -28px;
-  z-index: -1;
-  border-radius: var(--radius-xl);
-  background: radial-gradient(ellipse at 50% 40%, var(--green-300) 0%, transparent 70%);
-  opacity: 0.35;
-  filter: blur(34px);
-  animation: card-aura 4.5s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes card-aura {
-  0%, 100% { opacity: 0.28; transform: scale(0.96); }
-  50%      { opacity: 0.5;  transform: scale(1.04); }
-}
-
-/* Borda em degradê (moderno) */
+/* Borda fina sólida (a máscara recorta só a borda de 1px) */
 .letter-card::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--radius-xl);
   padding: 1px;
-  background: linear-gradient(150deg, rgba(255,255,255,0.95), rgba(127,189,101,0.55), rgba(255,255,255,0.4));
+  background: var(--green-200);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
@@ -303,17 +282,7 @@
   line-height: 1;
   min-width: 2.7rem;
   text-align: center;
-  background: linear-gradient(110deg, var(--green-300) 0%, var(--green-500) 35%, var(--green-700) 60%, var(--green-400) 100%);
-  background-size: 220% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 4px 12px rgba(74, 128, 64, 0.3));
-  animation: counter-shimmer 6s ease-in-out infinite;
-}
-@keyframes counter-shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
+  color: var(--wine-600);
 }
 
 .letter-counter-label {
@@ -339,7 +308,7 @@
   height: 1px;
   flex: 1;
   max-width: 38px;
-  background: linear-gradient(90deg, transparent, var(--green-200));
+  background: var(--green-200);
 }
 .letter-since::before { transform: scaleX(-1); }
 
@@ -350,7 +319,7 @@
   margin-top: 4px;
   padding: 12px 28px;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, var(--green-400) 0%, var(--green-500) 50%, var(--green-600) 100%);
+  background: var(--green-500);
   border: 1px solid rgba(255, 255, 255, 0.35);
   box-shadow: 0 8px 22px rgba(74, 128, 64, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-smooth);
@@ -381,8 +350,7 @@
 .letter-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(10, 15, 8, 0.45);
-  backdrop-filter: blur(8px);
+  background: rgba(10, 15, 8, 0.85);
   z-index: 999;
   display: flex;
   align-items: center;
@@ -391,9 +359,7 @@
 }
 
 .letter-modal-paper {
-  background:
-    radial-gradient(ellipse 120% 80% at 50% -10%, var(--green-50) 0%, transparent 55%),
-    linear-gradient(170deg, var(--paper) 0%, var(--cream) 100%);
+  background: var(--paper);
   width: 100%;
   max-width: 560px;
   max-height: 88vh;

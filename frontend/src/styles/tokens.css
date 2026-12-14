@@ -82,7 +82,7 @@
   --bg-elevated:   #ffffff;
   --bg-glass:      rgba(255, 255, 255, 0.55);
   --bg-glass-hv:   rgba(255, 255, 255, 0.75);
-  --bg-overlay:    rgba(247, 243, 236, 0.78);
+  --bg-overlay:    rgba(247, 243, 236, 0.94);
 
   --text-primary:  var(--ink);
   --text-muted:    var(--ink-muted);
@@ -105,7 +105,6 @@
   --shadow-lg:  0 12px 40px rgba(26,35,24,.14);
   --shadow-glow: 0 0 40px rgba(103, 130, 58, 0.20);
 
-  --noise-opacity: 0.04;
   --grain-blend:   multiply;
 }
 
@@ -116,7 +115,7 @@
   --bg-elevated:   var(--moss-soft);
   --bg-glass:      rgba(35, 47, 31, 0.45);
   --bg-glass-hv:   rgba(35, 47, 31, 0.65);
-  --bg-overlay:    rgba(15, 22, 13, 0.75);
+  --bg-overlay:    rgba(15, 22, 13, 0.94);
 
   --text-primary:  var(--bone);
   --text-muted:    var(--ash);
@@ -139,7 +138,6 @@
   --shadow-lg:  0 18px 50px rgba(0,0,0,.55);
   --shadow-glow: 0 0 60px rgba(103, 130, 58, 0.35), 0 0 90px rgba(101, 28, 50, 0.3);
 
-  --noise-opacity: 0.07;
   --grain-blend:   screen;
 }
 
@@ -160,7 +158,6 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg-primary);
 }
 
@@ -176,12 +173,6 @@ body {
   min-height: 100dvh;
   transition: background-color 0.5s var(--ease-smooth), color 0.5s var(--ease-smooth);
   overflow-x: hidden;
-}
-
-/* Cursor escondido no desktop quando custom cursor ativo */
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor * { cursor: none !important; }
 }
 
 /* ── Tipografia base ─────────────────────────────────────────────────────── */

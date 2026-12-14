@@ -1,0 +1,110 @@
+.login-root {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+}
+.login-video-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Scrim estático entre o vídeo e os elementos glass */
+.login-root .video-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--bg-primary);
+  opacity: 0.65;
+  pointer-events: none;
+}
+/* Flores decorativas espalhadas */
+
+/* Card principal */
+.login-card {
+  position: relative;
+  z-index: 2;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-xl);
+  padding: 56px 52px;
+  max-width: 540px;
+  width: 100%;
+  box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-aura), var(--shadow-glow);
+  text-align: center;
+}
+
+/* Intro */
+.login-eyebrow {
+  font-family: var(--font-hand); font-weight: 500;
+  font-size: 0.96rem;
+  color: var(--wine-300);
+  margin-bottom: 4px;
+}
+
+.login-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 9vw, 5rem);
+  font-weight: 800;
+  margin-bottom: 24px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-shadow: 0 0 60px var(--accent-aura);
+}
+
+.login-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 14px;
+}
+
+/* Botão primário */
+.login-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 36px;
+  background: var(--wine-500);
+  color: var(--bone);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  transition: background-color 0.3s var(--ease-smooth);
+}
+
+/* Progress bar */
+
+@media (max-width: 540px) {
+  .login-card { padding: 36px 24px; }
+}
+
+/* Campo de senha com olho */
+.senha-wrap { position: relative; }
+.senha-wrap .form-input { padding-right: 48px; }
+.senha-olho {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 48px;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--text-faint);
+}
+.senha-olho:hover, .senha-olho:focus-visible { color: var(--accent-wine); }

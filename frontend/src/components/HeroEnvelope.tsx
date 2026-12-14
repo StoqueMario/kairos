@@ -15,7 +15,6 @@ export default function HeroEnvelope({ onOpened }: Props) {
   const sectionRef = useRef<HTMLElement>(null)
 
   // Trava a página (scroll + menu) até a carta ser aberta e enquanto ela está aberta.
-  // A classe também desliga o Lenis (ver `prevent` no ShellLayout).
   useEffect(() => {
     const travado = !opened || showLetter
     if (!opened) window.scrollTo(0, 0)
@@ -179,7 +178,7 @@ export default function HeroEnvelope({ onOpened }: Props) {
               <div className="letter-modal-content">
                 {/* Foto do casal no topo da carta (polaroid) */}
                 <div className="letter-modal-photo">
-                  <img src="/img1.jpg" alt="Nós" />
+                  <img src="/fotos/nos11.jpg" alt="Nós" />
                   <span className="letter-modal-photo-caption">eu & você</span>
                 </div>
 

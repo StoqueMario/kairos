@@ -24,6 +24,11 @@ export default function Home() {
     return () => v.removeEventListener('ended', handleEnded)
   }, [])
 
+  // Carta aberta: vídeo some (opacity 0), então para de decodificar
+  useEffect(() => {
+    if (envelopeOpened) videoRef.current?.pause()
+  }, [envelopeOpened])
+
   return (
     <div className="home-v2">
       {/* Vídeo de fundo inicial */}

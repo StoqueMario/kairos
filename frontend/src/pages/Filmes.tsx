@@ -7,9 +7,9 @@ import { useMe, useTabela, type Quem } from '../lib/supabase'
 import { buscarTmdb, tmdbAtivo, type ResultadoTmdb } from '../lib/tmdb'
 import PageHeader from '../components/PageHeader'
 import Carregando from '../components/Carregando'
-import { Abas, Busca, FiltroPeriodo, Modal, NotaDupla, NotaSlider, SeloMariduana } from '../components/ui'
+import Sabres from '../components/Sabres'
+import { Abas, Busca, FiltroPeriodo, Modal, Estrelas, NotaDupla } from '../components/ui'
 import { noPeriodo, type Periodo } from '../lib/periodo'
-import { temSelo } from '../lib/notas'
 
 type Status = 'quero ver' | 'assistindo' | 'assistimos'
 interface Filme {
@@ -52,7 +52,6 @@ export default function Filmes() {
                 <div>
                   <p className="place-name">{f.titulo} {f.ano && <span className="place-location">({f.ano})</span>}</p>
                   {f.onde_assistir && <span className="list-tag">{f.onde_assistir}</span>}
-                  {temSelo(f) && <div style={{ marginTop: 8 }}><SeloMariduana /></div>}
                 </div>
                 <div className="place-actions">
                   <select
@@ -113,7 +112,7 @@ function Cadastro({ me, statusInicial, onClose, onSalvar, salvando }: {
   const [busca, setBusca] = useState('')
   const [termo, setTermo] = useState('')
   const [escolhido, setEscolhido] = useState<ResultadoTmdb | null>(null)
-  const [manual, setManual] = useState({ titulo: '', ano: '', tipo: 'filme' as Filme['tipo'] })
+  const [tipo, setTipo] = useState<Filme['tipo']>('filme')
   const [onde, setOnde] = useState('')
   const [status, setStatus] = useState<Status>(statusInicial)
   const [nota, setNota] = useState<number | null>(null)
@@ -131,14 +130,14 @@ function Cadastro({ me, statusInicial, onClose, onSalvar, salvando }: {
     staleTime: Infinity,
   })
 
-  const titulo = escolhido?.titulo ?? manual.titulo
+  const titulo = escolhido?.titulo ?? busca.trim()
   const salvar = (e: React.FormEvent) => {
     e.preventDefault()
     if (!titulo) return
     onSalvar({
       titulo,
-      ano: escolhido ? escolhido.ano : manual.ano ? +manual.ano : null,
-      tipo: escolhido?.tipo ?? manual.tipo,
+      ano: escolhido?.ano ?? null,
+      tipo: escolhido?.tipo ?? tipo,
       poster_url: escolhido?.poster_url ?? null,
       onde_assistir: onde || null,
       status,
@@ -160,11 +159,11 @@ function Cadastro({ me, statusInicial, onClose, onSalvar, salvando }: {
               <button type="button" className="btn-ghost tmdb-trocar" onClick={() => setEscolhido(null)}>trocar</button>
             </div>
           </div>
-        ) : tmdbAtivo ? (
+        ) : (
           <>
-            <Busca placeholder="Buscar filme ou série…" value={busca} onChange={(e) => setBusca(e.target.value)} autoFocus />
-            {resultados.isFetching && <Carregando pequeno texto="Buscando…" />}
-            {resultados.isError && <p className="place-location">Não consegui buscar agora. Preencha à mão abaixo.</p>}
+            <Busca placeholder="Título do filme ou série" value={busca} onChange={(e) => setBusca(e.target.value)} autoFocus required />
+            {tmdbAtivo && resultados.isFetching && <Sabres />}
+            {resultados.isError && <p className="place-location">Não consegui buscar agora. Dá pra salvar só com o título.</p>}
             {!!resultados.data?.length && (
               <ul className="tmdb-resultados">
                 {resultados.data.map((r) => (
@@ -180,19 +179,11 @@ function Cadastro({ me, statusInicial, onClose, onSalvar, salvando }: {
                 ))}
               </ul>
             )}
-            {resultados.data?.length === 0 && <p className="place-location">Nada encontrado. Preencha à mão abaixo.</p>}
-          </>
-        ) : null}
-
-        {!escolhido && (
-          <>
-            <input className="form-input" placeholder="Título" value={manual.titulo} onChange={(e) => setManual({ ...manual, titulo: e.target.value })} required={!tmdbAtivo} />
-            <div className="form-row">
-              <select className="form-input" value={manual.tipo} onChange={(e) => setManual({ ...manual, tipo: e.target.value as Filme['tipo'] })}>
-                <option value="filme">Filme</option>
-                <option value="serie">Série</option>
-              </select>
-              <input className="form-input" type="number" placeholder="Ano" value={manual.ano} onChange={(e) => setManual({ ...manual, ano: e.target.value })} />
+            {resultados.data?.length === 0 && <p className="place-location">Nada encontrado. Dá pra salvar só com o título.</p>}
+            {!tmdbAtivo && import.meta.env.DEV && <p className="place-location">Busca no TMDB desligada: falta VITE_TMDB_TOKEN no .env.local.</p>}
+            <div className="form-campo">
+              <span className="form-label">Tipo</span>
+              <Abas opcoes={[['filme', 'Filme'], ['serie', 'Série']]} valor={tipo} onChange={setTipo} />
             </div>
           </>
         )}
@@ -206,7 +197,7 @@ function Cadastro({ me, statusInicial, onClose, onSalvar, salvando }: {
         {status !== 'quero ver' && me && (
           <div>
             <p className="place-location" style={{ marginBottom: 8 }}>Sua nota</p>
-            <NotaSlider valor={nota} onChange={setNota} />
+            <Estrelas rotulo="Sua nota" valor={nota} onChange={setNota} />
           </div>
         )}
 

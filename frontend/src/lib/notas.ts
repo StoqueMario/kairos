@@ -5,6 +5,6 @@ export function mediaNotas(item: Notas) {
   return notas.length ? notas.reduce((a, b) => a + b, 0) / notas.length : null
 }
 
-/** Selo Mariduana: os dois deram nota e a média passou de 8. */
-export const temSelo = (item: Notas) => item.nota_yasmin != null && item.nota_mario != null && mediaNotas(item)! > 8
+/** Selo Mariduana: os dois deram estrelas (1 a 5) e a média passou de 4. */
+export const temSelo = (item: Notas) => item.nota_yasmin != null && item.nota_mario != null && mediaNotas(item)! > 4
 

@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Menu, House, MapPin, Clapperboard, Images, Ellipsis } from 'lucide-react'
-import Lenis from 'lenis'
 import { gsap, ScrollTrigger } from '../lib/gsap'
 import MenuDrawer from './MenuDrawer'
 import './ShellLayout.css'
@@ -18,41 +17,12 @@ export default function ShellLayout() {
   // estável: se mudar a cada render, o MenuDrawer reinicia a animação no meio e trava os itens fora do lugar
   const fechar = useCallback(() => setOpen(false), [])
   const barRef = useRef<HTMLDivElement>(null)
-  const lenisRef = useRef<Lenis | null>(null)
   const { pathname } = useLocation()
 
   // Trocou de página → começa do topo
   useEffect(() => {
-    lenisRef.current?.scrollTo(0, { immediate: true })
     window.scrollTo(0, 0)
   }, [pathname])
-
-  // Tema fixo escuro
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark')
-  }, [])
-
-  // Lenis smooth scroll integrado com ScrollTrigger
-  useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      // carta fechada: Lenis não rola nada (o CSS de .scroll-travado bloqueia o resto)
-      prevent: () => document.documentElement.classList.contains('scroll-travado'),
-    })
-    lenisRef.current = lenis
-    lenis.on('scroll', ScrollTrigger.update)
-    const ticker = (time: number) => lenis.raf(time * 1000)
-    gsap.ticker.add(ticker)
-    gsap.ticker.lagSmoothing(0)
-    const onResize = () => ScrollTrigger.refresh()
-    window.addEventListener('resize', onResize)
-    return () => {
-      window.removeEventListener('resize', onResize)
-      gsap.ticker.remove(ticker)
-      lenis.destroy()
-    }
-  }, [])
 
   // Barra de progresso de leitura
   useEffect(() => {
@@ -67,8 +37,6 @@ export default function ShellLayout() {
 
   return (
     <div className="shell-root">
-      <div className="aurora-bg" aria-hidden />
-      <div className="noise-overlay" aria-hidden />
       <div className="scroll-progress" ref={barRef} />
 
       <header className="shell-floating">

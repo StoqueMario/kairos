@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { Fragment, useId } from 'react'
 import { motion } from 'framer-motion'
 import { X, Search } from 'lucide-react'
 import { NOME, type Quem } from '../lib/supabase'
@@ -38,63 +38,59 @@ export function Abas<T extends string>({ opcoes, valor, onChange, cor = 'vinho' 
 type Notas = { nota_yasmin: number | null; nota_mario: number | null }
 
 export function SeloMariduana() {
-  return <span className="selo-mariduana" title="Média dos dois acima de 8">Selo Mariduana</span>
+  return <span className="selo-mariduana" title="Média dos dois acima de 4 estrelas">Selo Mariduana</span>
 }
 
-/** Nota 0–10 com controle deslizante: número grande e cor do vinho (baixa) ao verde (alta). */
-export function NotaSlider({ valor, onChange, onCommit, compact }: {
+/*
+ * Estrelas: From Uiverse.io by PriyanshuGupta28 - https://uiverse.io/PriyanshuGupta28/swift-chipmunk-76
+ * MIT License, Copyright (c) PriyanshuGupta28 (Priyanshu Gupta)
+ * Adaptado: nota de 1 a 5, cor vinho da paleta, modo só leitura pra nota do outro.
+ * Os inputs vão de 5 a 1 de propósito: com float right, "~ label" pinta as estrelas à esquerda.
+ */
+export function Estrelas({ valor, onChange, rotulo, pequena }: {
   valor: number | null
-  onChange: (v: number) => void
-  onCommit?: () => void
-  compact?: boolean
+  onChange?: (v: number) => void
+  rotulo: string
+  pequena?: boolean
 }) {
-  const v = valor ?? 5
+  const id = useId()
+  const leitura = !onChange
   return (
     <div
-      className={`nota-slider ${compact ? 'nota-slider--compact' : ''} ${valor == null ? 'nota-slider--vazia' : ''}`}
-      style={{ '--nota-cor': `color-mix(in oklab, var(--green-glow) ${v * 10}%, var(--wine-glow))`, '--nota-pct': `${v * 10}%` } as React.CSSProperties}
+      className={`estrelas ${leitura ? 'estrelas--leitura' : ''} ${pequena ? 'estrelas--pequena' : ''}`}
+      role={leitura ? 'img' : 'radiogroup'}
+      aria-label={leitura ? `${rotulo}: ${valor ?? 0} de 5 estrelas` : rotulo}
     >
-      <div className="nota-slider-topo">
-        <span className="nota-slider-num">{valor == null ? '–' : v.toFixed(1).replace('.0', '')}</span>
-        <span className="nota-slider-max">/10</span>
-      </div>
-      <input
-        type="range" min={0} max={10} step={0.5} value={v}
-        aria-label="Sua nota de 0 a 10"
-        onChange={(e) => onChange(+e.target.value)}
-        onPointerUp={onCommit}
-        onKeyUp={onCommit}
-        onBlur={onCommit}
-      />
+      {[5, 4, 3, 2, 1].map((n) => (
+        <Fragment key={n}>
+          <input id={`${id}-${n}`} name={id} type="radio" value={n} checked={valor === n} disabled={leitura} onChange={() => onChange?.(n)} />
+          <label htmlFor={`${id}-${n}`} title={leitura ? undefined : `${n} de 5`} aria-label={`${n} de 5`} />
+        </Fragment>
+      ))}
     </div>
   )
 }
 
-/** Notas dos dois. Quem está logado ajusta a própria no slider; a do outro é só leitura. */
+/** Notas dos dois em estrelas. Quem está logado clica nas próprias; as do outro são só leitura. */
 export function NotaDupla({ item, me, onSave }: { item: Notas; me: Quem | null; onSave: (campo: keyof Notas, valor: number | null) => void }) {
-  const campoMeu = me ? (`nota_${me}` as keyof Notas) : null
-  const [minha, setMinha] = useState<number | null>(campoMeu ? item[campoMeu] : null)
   const media = mediaNotas(item)
-
   return (
     <div className="nota-dupla">
-      <div className="nota-dupla-linha">
-        {(['yasmin', 'mario'] as Quem[]).map((quem) => (
-          <span key={quem} className={`nota-chip nota-chip--${quem}`}>
+      {(['yasmin', 'mario'] as Quem[]).map((quem) => {
+        const campo = `nota_${quem}` as keyof Notas
+        return (
+          <div key={quem} className={`nota-pessoa nota-pessoa--${quem}`}>
             <span>{NOME[quem]}</span>
-            <strong>{(quem === me ? minha : item[`nota_${quem}` as keyof Notas]) ?? '–'}</strong>
-          </span>
-        ))}
-        {temSelo(item) ? <SeloMariduana /> : media != null && <span className="nota-media">{media.toFixed(1)}</span>}
-      </div>
-      {campoMeu && (
-        <NotaSlider
-          compact
-          valor={minha}
-          onChange={setMinha}
-          onCommit={() => minha !== item[campoMeu] && onSave(campoMeu, minha)}
-        />
-      )}
+            <Estrelas
+              pequena
+              rotulo={`Nota ${quem === me ? 'sua' : `de ${NOME[quem]}`}`}
+              valor={item[campo] == null ? null : Number(item[campo])}
+              onChange={quem === me ? (v) => onSave(campo, v) : undefined}
+            />
+          </div>
+        )
+      })}
+      {temSelo(item) ? <SeloMariduana /> : media != null && <span className="nota-media">média {media.toFixed(1).replace('.', ',')} de 5</span>}
     </div>
   )
 }

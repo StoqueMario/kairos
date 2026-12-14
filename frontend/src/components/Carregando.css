@@ -20,8 +20,6 @@
   display: grid;
   place-items: center;
   background: var(--bg-overlay, rgba(15, 22, 13, 0.75));
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
 }
 
 .carregando-bounce {

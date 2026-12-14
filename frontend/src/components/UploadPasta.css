@@ -12,7 +12,7 @@
   justify-content: flex-end;
   padding: 10px;
   margin-top: 24px;               /* espaço para a pasta que sobe acima da caixa */
-  background: linear-gradient(135deg, var(--wine-500), var(--wine-700));
+  background: var(--wine-600);
   border-radius: var(--radius-xl);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
   height: calc(var(--folder-H) * 1.7);
@@ -61,7 +61,7 @@
 .upload-pasta--aberta .upload-pasta-front { transform: rotateX(-40deg) skewX(15deg); }
 
 .upload-pasta-tip {
-  background: linear-gradient(135deg, var(--wine-300), var(--wine-400));
+  background: var(--wine-400);
   width: 80px;
   height: 20px;
   border-radius: 12px 12px 0 0;
@@ -72,7 +72,7 @@
 }
 
 .upload-pasta-cover {
-  background: linear-gradient(135deg, var(--green-300), var(--green-500));
+  background: var(--green-500);
   width: var(--folder-W);
   height: var(--folder-H);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);

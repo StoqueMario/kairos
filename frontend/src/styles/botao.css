@@ -2,13 +2,12 @@
  * From Uiverse.io by adamgiebl - https://uiverse.io/adamgiebl/young-crab-50
  * MIT License, Copyright (c) cssbuttons-io (cssbuttons.io), adamgiebl (Adam Giebl)
  *
- * Adaptado: aplicado aos botões principais do Kairos (.btn-primary e botões do quiz/login).
+ * Adaptado: aplicado aos botões principais do Kairos (.btn-primary e botão do login).
  * A cor vem de --botao-cor (vinho da paleta) em vez do #333 original.
  * Importado por último no App para vencer os estilos antigos desses botões.
  */
 .btn-primary,
-.quiz-btn-primary,
-.quiz-prize-btn {
+.login-btn-primary {
   --botao-cor: var(--wine-500);
   padding: .8rem 1.5rem;
   font-size: 18px;
@@ -34,8 +33,7 @@
 }
 
 .btn-primary::before,
-.quiz-btn-primary::before,
-.quiz-prize-btn::before {
+.login-btn-primary::before {
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -51,8 +49,7 @@
 }
 
 .btn-primary::after,
-.quiz-btn-primary::after,
-.quiz-prize-btn::after {
+.login-btn-primary::after {
   position: absolute;
   pointer-events: none;
   top: 0;
@@ -66,33 +63,28 @@
 }
 
 .btn-primary:hover::before,
-.quiz-btn-primary:hover::before,
-.quiz-prize-btn:hover::before {
+.login-btn-primary:hover::before {
   box-shadow: 0 -4px rgb(0 0 0 / 50%) inset, 0 4px rgb(255 255 255 / 20%) inset, -4px 0 rgb(255 255 255 / 20%) inset, 4px 0 rgb(0 0 0 / 50%) inset;
 }
 
 .btn-primary:hover::after,
-.quiz-btn-primary:hover::after,
-.quiz-prize-btn:hover::after {
+.login-btn-primary:hover::after {
   box-shadow: 0 4px 0 0 rgb(0 0 0 / 15%);
 }
 
 .btn-primary:active,
-.quiz-btn-primary:active,
-.quiz-prize-btn:active {
+.login-btn-primary:active {
   transform: translateY(4px);
 }
 
 .btn-primary:active::after,
-.quiz-btn-primary:active::after,
-.quiz-prize-btn:active::after {
+.login-btn-primary:active::after {
   box-shadow: 0 0px 0 0 rgb(0 0 0 / 15%);
 }
 
 /* Kairos: estado desabilitado (salvando…) */
 .btn-primary:disabled,
-.quiz-btn-primary:disabled,
-.quiz-prize-btn:disabled { opacity: 0.6; cursor: default; transform: none; }
+.login-btn-primary:disabled { opacity: 0.6; cursor: default; transform: none; }
 
 /* Kairos: versões menores (cards, atalhos) */
 .btn-primary.btn-sm,

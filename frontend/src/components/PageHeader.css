@@ -40,13 +40,7 @@
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.03em;
-  color: var(--text-primary);
-  background: linear-gradient(180deg,
-    var(--text-primary) 30%,
-    var(--accent-wine) 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--accent-wine);
 }
 
 .page-header-subtitle {
@@ -106,8 +100,6 @@
   position: fixed;
   inset: 0;
   background: var(--bg-overlay);
-  backdrop-filter: blur(var(--blur-strong));
-  -webkit-backdrop-filter: blur(var(--blur-strong));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -126,7 +118,6 @@
   overflow-y: auto;
   position: relative;
   box-shadow: var(--shadow-lg), 0 0 0 1px var(--accent-aura);
-  backdrop-filter: blur(var(--blur-glass));
 }
 .modal-box--wide { max-width: 760px; }
 

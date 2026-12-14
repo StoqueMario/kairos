@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { X, LogOut } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { gsap } from '../lib/gsap'
+import TemaSwitch from './TemaSwitch'
 
 interface Item { to: string;  label: string }
 
@@ -65,9 +66,12 @@ export default function MenuDrawer({ open, onClose }: { open: boolean; onClose: 
         ))}
       </nav>
 
-      <button className="drawer-logout" onClick={() => supabase.auth.signOut().then(() => location.assign('/login'))}>
-        <LogOut size={16} /> sair
-      </button>
+      <div className="drawer-rodape">
+        <button className="drawer-logout" onClick={() => supabase.auth.signOut().then(() => location.assign('/login'))}>
+          <LogOut size={16} /> sair
+        </button>
+        <TemaSwitch />
+      </div>
 
     </div>
   )
