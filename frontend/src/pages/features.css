@@ -432,17 +432,61 @@
   white-space: nowrap;
 }
 
-/* ── Card de filme com cartaz ───────────────────────────────────────────── */
-.filme-card { display: flex; gap: 16px; align-items: flex-start; }
+/* ── Card de filme ──────────────────────────────────────────────────────────
+ * From Uiverse.io by Ykingdev - https://uiverse.io/Ykingdev/short-starfish-97
+ * MIT License, Copyright (c) Ykingdev (Ykingdev), Ykingdev (Ykingdev)
+ * Adaptado de Tailwind: cores do Kairos, estrelas em vinho.
+ */
+.fcard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+.fcard {
+  display: flex; flex-direction: column; gap: 8px;
+  width: 100%; max-width: 28rem;
+  padding: 20px;
+  color: var(--text-primary);
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: transform 150ms;
+}
+.fcard:hover { transform: scale(1.05); }
+.fcard:hover .list-del { opacity: 1; }
+.fcard-linha { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; }
+.fcard-titulo { font-weight: 700; font-size: 1.05rem; line-height: 1.25; letter-spacing: -0.01em; min-width: 0; }
+.fcard-sub { font-size: 0.85rem; color: var(--text-muted); min-width: 0; }
+.fcard-estrelas { display: flex; flex-shrink: 0; font-size: 0.75rem; }
+.fcard-estrelas svg { width: 16px; height: 16px; color: color-mix(in srgb, var(--accent-wine) 28%, transparent); }
+.fcard-estrelas svg.is-cheia { color: var(--accent-wine); }
+.fcard-corpo { display: flex; gap: 14px; align-items: flex-start; min-height: 80px; }
+.fcard-corpo .filme-poster { flex-basis: 56px; }
+.fcard-corpo-info { flex: 1; min-width: 0; }
+.fcard-corpo-info select { display: block; width: 100%; }
+.fcard-corpo .nota-dupla { margin-top: 10px; padding-top: 10px; }
+
+/* skeleton (animate-pulse do Tailwind) */
+.fcard-skel {
+  background: color-mix(in srgb, var(--text-primary) 14%, transparent);
+  border-radius: var(--radius-md);
+  animation: fcard-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.fcard--skeleton .fcard-linha { align-items: stretch; }
+@keyframes fcard-pulse { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) {
+  .fcard-skel { animation: none; }
+  .fcard:hover { transform: none; }
+}
+
 .filme-poster {
   flex: 0 0 84px; aspect-ratio: 2 / 3;
   border-radius: var(--radius-md); overflow: hidden;
-  background: var(--bg-elevated); border: 1px solid var(--border-soft);
+  background: var(--bg-surface); border: 1px solid var(--border-soft);
   display: grid; place-items: center;
-  font-size: 2rem; font-weight: 800; color: var(--text-faint);
+  font-size: 1.6rem; font-weight: 800; color: var(--text-faint);
 }
 .filme-poster img { width: 100%; height: 100%; object-fit: cover; }
-.filme-info { flex: 1; min-width: 0; }
 
 /* ── Busca no TMDB ──────────────────────────────────────────────────────── */
 .tmdb-resultados {
@@ -465,7 +509,3 @@
 .tmdb-credito { margin-top: 32px; font-size: 0.75rem; color: var(--text-faint); text-align: center; }
 .tmdb-credito a { text-decoration: underline; }
 
-@media (max-width: 560px) {
-  .filme-poster { flex-basis: 64px; }
-  .filme-card .place-actions { flex-direction: row; }
-}

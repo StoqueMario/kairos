@@ -10,6 +10,42 @@ import Carregando from '../components/Carregando'
 import Sabres from '../components/Sabres'
 import { Abas, Busca, FiltroPeriodo, Modal, Estrelas, NotaDupla } from '../components/ui'
 import { noPeriodo, type Periodo } from '../lib/periodo'
+import { mediaNotas } from '../lib/notas'
+
+/*
+ * Card e skeleton dos filmes:
+ * From Uiverse.io by Ykingdev - https://uiverse.io/Ykingdev/short-starfish-97
+ * MIT License, Copyright (c) Ykingdev (Ykingdev), Ykingdev (Ykingdev)
+ * Adaptado: Tailwind virou CSS (features.css, .fcard), estrelas em vinho no lugar do amarelo.
+ */
+const ESTRELA = 'M9.049 2.927c.3-.916 1.603-.916 1.902 0l1.286 3.953a1.5 1.5 0 001.421 1.033h4.171c.949 0 1.341 1.154.577 1.715l-3.38 2.458a1.5 1.5 0 00-.54 1.659l1.286 3.953c.3.916-.757 1.67-1.539 1.145l-3.38-2.458a1.5 1.5 0 00-1.76 0l-3.38 2.458c-.782.525-1.838-.229-1.539-1.145l1.286-3.953a1.5 1.5 0 00-.54-1.659l-3.38-2.458c-.764-.561-.372-1.715.577-1.715h4.171a1.5 1.5 0 001.421-1.033l1.286-3.953z'
+
+function MediaEstrelas({ media }: { media: number | null }) {
+  const cheias = media == null ? 0 : Math.round(media)
+  return (
+    <div className="fcard-estrelas" role="img" aria-label={media == null ? 'Sem nota ainda' : `Média ${media.toFixed(1).replace('.', ',')} de 5`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <svg key={n} viewBox="0 0 20 20" fill="currentColor" className={n <= cheias ? 'is-cheia' : ''} aria-hidden><path d={ESTRELA} /></svg>
+      ))}
+    </div>
+  )
+}
+
+function FilmeSkeleton() {
+  return (
+    <div className="fcard fcard--skeleton" aria-hidden>
+      <div className="fcard-linha">
+        <div className="fcard-skel" style={{ width: 80, height: 16 }} />
+        <div className="fcard-skel" style={{ width: 40 }} />
+      </div>
+      <div className="fcard-linha">
+        <div className="fcard-skel" style={{ width: 160 }} />
+        <MediaEstrelas media={null} />
+      </div>
+      <div className="fcard-skel" style={{ width: '100%', height: 80 }} />
+    </div>
+  )
+}
 
 type Status = 'quero ver' | 'assistindo' | 'assistimos'
 interface Filme {
@@ -42,40 +78,48 @@ export default function Filmes() {
           <FiltroPeriodo valor={periodo} onChange={setPeriodo} />
         </div>
 
-        {lista.map((f, i) => (
-          <motion.div key={f.id} className="place-card filme-card" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} layout>
-            <div className="filme-poster">
-              {f.poster_url ? <img src={f.poster_url} alt={`Cartaz de ${f.titulo}`} loading="lazy" /> : <span>{f.titulo.slice(0, 1)}</span>}
-            </div>
-            <div className="filme-info">
-              <div className="place-content">
-                <div>
-                  <p className="place-name">{f.titulo} {f.ano && <span className="place-location">({f.ano})</span>}</p>
-                  {f.onde_assistir && <span className="list-tag">{f.onde_assistir}</span>}
-                </div>
-                <div className="place-actions">
-                  <select
-                    className="form-input form-input--sm"
-                    value={f.status}
-                    onChange={(e) => {
-                      const s = e.target.value as Status
-                      upd.mutate({ id: f.id, status: s, assistido_em: s === 'assistimos' ? hoje() : f.assistido_em })
-                    }}
-                  >
-                    {STATUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                  </select>
-                  <button className="list-del" onClick={() => confirm(`Apagar "${f.titulo}"?`) && del.mutate(f.id)} aria-label="Apagar"><X size={14} /></button>
-                </div>
-              </div>
-              {f.status !== 'quero ver' && <NotaDupla item={f} me={me} onSave={(campo, v) => upd.mutate({ id: f.id, [campo]: v })} />}
-            </div>
-          </motion.div>
-        ))}
-
-        {carregando ? <Carregando /> : lista.length === 0 && (
+        {carregando ? (
+          <div className="fcard-grid" aria-busy="true" aria-label="Carregando filmes">
+            {Array.from({ length: 6 }, (_, i) => <FilmeSkeleton key={i} />)}
+          </div>
+        ) : lista.length === 0 ? (
           <div className="empty-state">
             <span><Clapperboard size={40} strokeWidth={1.5} /></span>
             <p>Nada aqui ainda. Pipoca pronta, falta o {tipo === 'filme' ? 'filme' : 'episódio'}.</p>
+          </div>
+        ) : (
+          <div className="fcard-grid">
+            {lista.map((f, i) => (
+              <motion.article key={f.id} className="fcard" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }}>
+                <div className="fcard-linha">
+                  <p className="fcard-titulo">{f.titulo}</p>
+                  <button className="list-del" onClick={() => confirm(`Apagar "${f.titulo}"?`) && del.mutate(f.id)} aria-label="Apagar"><X size={14} /></button>
+                </div>
+                <div className="fcard-linha">
+                  <p className="fcard-sub">{[f.tipo === 'filme' ? 'Filme' : 'Série', f.ano, f.onde_assistir].filter(Boolean).join(' · ')}</p>
+                  <MediaEstrelas media={mediaNotas(f)} />
+                </div>
+                <div className="fcard-corpo">
+                  <div className="filme-poster">
+                    {f.poster_url ? <img src={f.poster_url} alt={`Cartaz de ${f.titulo}`} loading="lazy" /> : <span>{f.titulo.slice(0, 1)}</span>}
+                  </div>
+                  <div className="fcard-corpo-info">
+                    <select
+                      className="form-input form-input--sm"
+                      value={f.status}
+                      aria-label="Status"
+                      onChange={(e) => {
+                        const s = e.target.value as Status
+                        upd.mutate({ id: f.id, status: s, assistido_em: s === 'assistimos' ? hoje() : f.assistido_em })
+                      }}
+                    >
+                      {STATUS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                    </select>
+                    {f.status !== 'quero ver' && <NotaDupla item={f} me={me} onSave={(campo, v) => upd.mutate({ id: f.id, [campo]: v })} />}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
           </div>
         )}
 

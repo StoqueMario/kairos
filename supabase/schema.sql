@@ -19,8 +19,8 @@ create table if not exists roles (
   notas text,
   feito boolean not null default false,
   feito_em date,
-  nota_yasmin numeric(3,1) check (nota_yasmin between 0 and 10),
-  nota_mario  numeric(3,1) check (nota_mario  between 0 and 10),
+  nota_yasmin smallint check (nota_yasmin between 1 and 5),  -- estrelas
+  nota_mario  smallint check (nota_mario  between 1 and 5),
   created_by uuid default auth.uid() references auth.users on delete set null,
   created_at timestamptz not null default now()
 );
@@ -33,8 +33,8 @@ create table if not exists filmes (
   onde_assistir text,
   poster_url text,
   status text not null default 'quero ver' check (status in ('quero ver', 'assistindo', 'assistimos')),
-  nota_yasmin numeric(3,1) check (nota_yasmin between 0 and 10),
-  nota_mario  numeric(3,1) check (nota_mario  between 0 and 10),
+  nota_yasmin smallint check (nota_yasmin between 1 and 5),  -- estrelas
+  nota_mario  smallint check (nota_mario  between 1 and 5),
   comentario text,
   assistido_em date,
   created_by uuid default auth.uid() references auth.users on delete set null,
